@@ -1,0 +1,220 @@
+---
+engine: markdown
+---
+
+# Chapter 7. Writing research proposals in English {#sec-cap7}
+
+::: {.callout-note appearance="default"}
+## Objectives
+- Recognise the moves of a research proposal and how they differ from those of an article.
+- Write a one-page summary of aims with confident, specific and measurable language.
+- Use the tenses, verbs and hedging that reviewers expect in a proposal.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Chapter glossary
+[Specific aims](92-glosario.qmd#gl-aims) · [Gap statement](92-glosario.qmd#gl-gap) · [Deliverable](92-glosario.qmd#gl-deliverable) · [Measurable verb](92-glosario.qmd#gl-measurable) · [Overclaiming](92-glosario.qmd#gl-overclaiming)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Downloads
+[Assignment template (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Required reading
+
+::: {.lectura}
+Swales, J. M.; Feak, C. B. (2012). *Academic writing for graduate students: Essential tasks and skills* (3rd ed.). University of Michigan Press.
+:::
+
+## 1. An article reports; a proposal promises
+
+A research article tells readers what **was** done and found. A proposal persuades reviewers that something **should** be done, that **you** can do it, and that it **will** matter. The moves are different:
+
+| Move | In an article | In a proposal |
+|---|---|---|
+| Context | What is known | What is known **and why it is urgent now** |
+| Gap | What remains unknown | What remains unknown **and what it costs not to know it** |
+| Purpose | "This study examined…" | "This project **will** determine…" |
+| Method | What was done | What **will** be done, by whom, and when |
+| Results | What was found | What **will exist** at the end (deliverables) |
+| Significance | Implications | **Impact**: who will use the results and how |
+
+: Moves of an article and of a proposal {#tbl-p7-moves}
+
+```{dot}
+//| label: fig-p7-aims
+//| fig-cap: "The classic one-page summary of aims: from the problem to the payoff."
+//| fig-alt: "Five boxes from top to bottom: opening hook with the problem, gap statement, long-term goal and objective of this proposal, two or three specific aims, and expected outcomes and impact."
+digraph {
+  bgcolor="white"; pad=0.2; rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#1a4d8f", fontname="Helvetica", fontsize=11, width=3.6];
+  edge [color="#45433f"];
+  a [label="Hook: the problem and why it matters"]; b [label="Gap: what we do not know"]; c [label="Goal and objective of this proposal"];
+  d [label="Aim 1 · Aim 2 · Aim 3"]; e [label="Expected outcomes and impact", fillcolor="#eaf6ef"];
+  a -> b -> c -> d -> e;
+}
+```
+
+## 2. The language of confident proposals
+
+Reviewers read many proposals quickly. Language that sounds tentative ("we would like to try to explore…") suggests a vague plan; language that overclaims ("this project will revolutionise…") suggests poor judgement. Aim for **confident and specific**:
+
+| Weak | Overclaiming | Confident and specific |
+|---|---|---|
+| We would like to explore the use of repositories | This project will transform open science | This project will **quantify** repository deposit rates across 40 Spanish universities |
+| We hope to develop a tool | We will solve the licensing problem | We will **develop and validate** a tool that suggests licences, **tested with** 30 curators |
+| It might be useful for libraries | Libraries will adopt it immediately | **Three** university libraries **have agreed to** pilot the tool (letters attached) |
+
+: From weak or overclaiming to confident language {#tbl-p7-tone}
+
+Useful patterns:
+
+- **Future tense for plans**: "We will…", "Aim 2 will establish…". Avoid "would" for things you are proposing to do.
+- **Measurable verbs** for aims: *determine, quantify, compare, test, develop and validate, estimate*. Avoid *explore, understand, study, investigate* on their own: they do not say when the aim is achieved.
+- **Hedge the expected results, not the plan**: "We **expect** the effect to be larger in…" is fine; "We **might** collect data in…" is not.
+- **Evidence of feasibility**: "Our preliminary data show…", "We have previously…".
+
+## Laboratorio: check your aims {#lab-p7-aims}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Lab · runs in your browser; your text does not leave it
+:::
+
+Paste your aims (one per line). The lab flags weak verbs, conditional forms, vague words and overclaiming. It is a heuristic helper: read the suggestions critically.
+
+```{ojs}
+//| echo: false
+{
+  const ej = "Aim 1. We would like to explore how researchers use institutional repositories.\nAim 2. Develop and validate a licence-suggestion tool with 30 data curators.\nAim 3. This project will revolutionise data sharing in Europe.";
+  const raiz = html`<div><label style="display:flex;flex-direction:column;font-weight:600;font-size:.9rem;gap:.3rem">Your aims<textarea rows="5">${ej}</textarea></label>
+    <div class="aims-out" role="status" aria-live="polite" style="margin-top:.6rem"></div></div>`;
+  const ta = raiz.querySelector("textarea");
+  const WEAK = ["explore", "understand", "study", "investigate", "look at", "examine", "analyse", "analyze", "deepen"];
+  const COND = ["would like", "hope to", "try to", "might", "could", "may be able"];
+  const OVER = ["revolutionise", "revolutionize", "transform", "solve", "unprecedented", "groundbreaking", "first ever", "definitively", "prove"];
+  const STRONG = ["determine", "quantify", "compare", "test", "develop", "validate", "estimate", "establish", "identify", "measure", "model", "evaluate"];
+  const pinta = () => {
+    const filas = ta.value.split("\n").map(s => s.trim()).filter(Boolean);
+    raiz.querySelector(".aims-out").innerHTML = "<ol>" + filas.map(f => {
+      const l = f.toLowerCase(), n = [];
+      const w = WEAK.filter(x => new RegExp(`\\b${x}\\b`).test(l)), c = COND.filter(x => l.includes(x)), o = OVER.filter(x => l.includes(x)), s = STRONG.filter(x => new RegExp(`\\b${x}`).test(l));
+      if (c.length) n.push(`conditional or tentative: «${c.join("», «")}» → use "We will…"`);
+      if (w.length && !s.length) n.push(`weak verb: «${w.join("», «")}» → when is it achieved? Try determine, quantify, compare, test…`);
+      if (o.length) n.push(`overclaiming: «${o.join("», «")}» → state the specific, checkable outcome`);
+      if (!/\d/.test(l)) n.push("no numbers: add scope (how many cases, sites, months)");
+      const ok = !c.length && !o.length && (s.length || !w.length);
+      return `<li><span class="${ok ? "lab-bien" : "lab-medio"}" style="font-weight:600">${ok ? "Clear" : "Revise"}</span> · ${f}${n.length ? `<ul class="small">${n.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}</li>`;
+    }).join("") + "</ol>";
+  };
+  ta.addEventListener("input", pinta); pinta();
+  return raiz;
+}
+```
+:::
+
+## 3. Making the gap and the impact concrete
+
+The **gap statement** is the hinge of a proposal. Compare:
+
+- *Vague*: "Little is known about data reuse."
+- *Concrete*: "Although 60% of funded projects now deposit data, **no study has measured** how often those datasets are reused, **which prevents** funders from assessing whether their open-data mandates work."
+
+The concrete version (the figures are illustrative) names what is missing and **what that absence costs**. The same applies to **impact**: name the users, the mechanism and the timescale ("Repository managers will be able to…, from month 18, through…").
+
+::: {.callout-tip}
+## Typical calques from Spanish in proposals
+- "The present project pretends to…" → *pretend* means *fingir*. Use "aims to".
+- "Actually, there is no tool…" → *actually* means *en realidad*. Use "currently" or "at present".
+- "We will realise a survey" → use "conduct a survey".
+- "In base to the results" → "based on the results".
+:::
+
+## Worked example
+
+::: {.callout-note appearance="simple" icon="false"}
+## Rewriting a summary of aims
+**Original**: "In this project we would like to study the reuse of research data. Actually there are few studies about this. We will realise a survey and a bibliometric analysis. The results could be very important for open science."
+
+**Problems**: tentative verbs (*would like*, *study*, *could*), calques (*actually*, *realise*), no gap cost, no measurable aims, vague impact.
+
+**Revised**: "Funders increasingly require researchers to share data, yet **no study has quantified** how often shared datasets are reused in Spain. Without this evidence, funders cannot evaluate their mandates. This project **will determine** reuse rates for 2,000 datasets deposited between 2018 and 2023 (**Aim 1**) and **identify** the dataset features that predict reuse (**Aim 2**). The results **will provide** funders and repositories with the first benchmark of data reuse and a checklist to increase it."
+:::
+
+## Graded exercises
+
+**Basic.** Rewrite this aim with a measurable verb and scope: "To investigate the use of AI tools by PhD students."
+
+::: {.webex-solution boton="Show solution"}
+For example: "To quantify how often and for which tasks PhD students in four Spanish universities use generative AI tools, and compare use across disciplines." It says what will be measured, in whom and how it will be compared.
+:::
+
+**Intermediate.** Find three calques or tentative forms in a proposal you have written and correct them.
+
+::: {.webex-solution boton="Show solution"}
+Common findings: *pretend*, *actually*, *realise*, *would like to*, *try to*. Replace them with *aim*, *currently*, *conduct*, *will*.
+:::
+
+**Advanced.** Write a one-page summary of aims for your own project following the structure in @fig-p7-aims and check it with the lab.
+
+::: {.webex-solution boton="Show solution"}
+Check that every aim has a measurable verb and numbers, that the gap says what its absence costs, and that the impact names users and timescale.
+:::
+
+## Activities
+
+::: {.clasificar #ia-p7-tone titulo="Weak, overclaiming or confident?" categorias="Weak|Overclaiming|Confident"}
+- "We would like to explore possible uses of the data" → Weak
+- "This project will definitively solve the reproducibility crisis" → Overclaiming
+- "Aim 1 will quantify error rates in 500 published analyses" → Confident
+- "We hope to maybe develop a prototype" → Weak
+- "We will develop and validate the tool with 30 curators in three repositories" → Confident
+:::
+
+::: {.clasificar #ia-p7-calque titulo="Calque or correct?" categorias="Calque|Correct"}
+- "The project pretends to measure data reuse" → Calque // Use "aims to".
+- "Currently, no tool assigns licences automatically" → Correct
+- "We will realise interviews with curators" → Calque // Use "conduct".
+- "Based on the results, we will refine the tool" → Correct
+:::
+
+## Assignment {#reto-e7}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Challenge for chapter 7 · A one-page summary of aims
+1. Write a one-page summary of aims for a real or plausible project.
+2. Make sure every aim has a measurable verb, scope and a deliverable.
+3. Check the text with the lab and remove calques and tentative forms.
+4. Ask a colleague to identify the gap and the impact in one sentence each.
+
+**Submission:** use the [assignment template](plantillas/entrega_reto.qmd). This challenge **has no solution in the book**.
+:::
+
+## Self-assessment
+
+Answer all the questions and press **Show answers**. It does not count towards your grade.
+
+::: {.webex-check .webex-box}
+1. A proposal describes plans mainly in the {{< mcq "past tense" "*future tense" "conditional" >}}
+2. "Explore" is a good verb for a measurable aim. {{< torf false >}}
+3. "The project pretends to…" is a calque; the correct form is "The project {{< fitb "aims to" "aims" ignorecase=true >}}…"
+4. Hedging is appropriate for {{< mcq "the plan" "*expected results" "the budget" >}}
+5. A good gap statement says what is unknown and what that absence {{< fitb "costs" "cost" ignorecase=true >}}
+6. "This project will revolutionise open science" is an example of overclaiming. {{< torf true >}}
+7. "Actually" in English means {{< mcq "currently" "*in fact" "at present" >}}
+8. Which sentence shows feasibility best?
+
+{{< longmcq "We are very motivated to carry out this project" "*Our preliminary data from 200 datasets show that the method works, and three libraries have agreed to pilot the tool" "This topic is very important nowadays" >}}
+:::
+
+::: {.webex-solution boton="Show explanations"}
+- "We will…"; avoid "would" for your own plans.
+- It does not say when the aim is achieved.
+- *Pretend* means *fingir*.
+- Be confident about what you will do; cautious about what you will find.
+- It makes the problem urgent.
+- State the specific, checkable outcome instead.
+- *Actualmente* is "currently".
+- Evidence and commitments convince more than enthusiasm.
+:::

@@ -122,6 +122,12 @@ Errors fixed: *actually* (false friend) → *currently*; *researches* (uncountab
 "The equipment was sensitive to temperature." (equipment is uncountable; sensible → sensitive).
 :::
 
+**Intermediate.** Correct the false friends: "Actually, we are realising an experiment and we will assist to the conference."
+
+::: {.webex-solution boton="Show solution"}
+"Currently, we are conducting an experiment and we will attend the conference." *Actually* means *en realidad*, *realise* means *darse cuenta* and *assist* means *ayudar*.
+:::
+
 **Advanced.** Build your personal list of ten frequent errors from your own texts, with the correction and an example sentence for each.
 
 ::: {.webex-solution boton="Show solution"}

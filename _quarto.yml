@@ -10,6 +10,9 @@ project:
   - moodle
   - sw.js
 book:
+  repo-url: https://github.com/pablosancheznunez/scientific-english
+  repo-branch: main
+  repo-actions: [edit, issue, source]
   title: Scientific English for Researchers
   subtitle: Writing, reviewing and presenting research in English
   author:
@@ -45,6 +48,8 @@ book:
     - 04-errors.qmd
     - 05-review.qmd
     - 06-presenting.qmd
+    - 07-proposals.qmd
+    - 08-ai-tools.qmd
   appendices:
   - 90-phrasebank.qmd
   - 94-laboratorio.qmd
@@ -54,6 +59,7 @@ lang: en
 crossref:
   chapters: false
 filters:
+- ficha.lua
 - webex
 - interactivos
 - glosario.lua
@@ -84,5 +90,6 @@ format:
     include-in-header:
     - laboratorio.html
     include-after-body:
+    - interfaz.html
     - accesibilidad.html
     - progreso.html

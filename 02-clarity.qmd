@@ -118,6 +118,12 @@ viewof parrafo = area("Your text", {rows: 7, submit: "Analyse", value: "In order
 "Citations increased." or, with an agent, "We observed that citations increased."
 :::
 
+**Intermediate.** Rewrite with an active verb and a clear subject: "The implementation of a new protocol for the collection of data was carried out by the team."
+
+::: {.webex-solution boton="Show solution"}
+"The team implemented a new data-collection protocol." The nominalisations (*implementation*, *collection*) become a verb and a compound noun, and the passive becomes active.
+:::
+
 **Advanced.** Edit a paragraph of your own writing with the four steps of the case and compare the readability scores before and after in the lab.
 
 ::: {.webex-solution boton="Show solution"}

@@ -88,6 +88,12 @@ Each response: thanks or acknowledgement, what was done, where.
 "We respectfully disagree with this point, because (give your evidence). We have nevertheless clarified the text to avoid this interpretation (p. 9)."
 :::
 
+**Intermediate.** Write the opening paragraph of a response letter to the editor after a major revision.
+
+::: {.webex-solution boton="Show solution"}
+For example: "Dear Dr Smith, Thank you for the opportunity to revise our manuscript. We are grateful to the reviewers for their constructive comments, which have helped us improve the paper. Below we respond to each comment in turn; changes in the manuscript are highlighted in yellow."
+:::
+
 **Advanced.** Write a complete response letter to the reviews of one of your papers (or to an invented set of five comments).
 
 ::: {.webex-solution boton="Show solution"}

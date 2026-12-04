@@ -89,6 +89,12 @@ Prepare a 30-second **elevator pitch**: who you are, what you study and why it m
 For example: "Let's move on to the results." or "So what did we find?"
 :::
 
+**Intermediate.** Write a sentence to handle a question you cannot answer during a conference talk.
+
+::: {.webex-solution boton="Show solution"}
+For example: "That's a very good question, and I'm afraid I don't have the data to answer it here. Could we talk after the session? I'd be happy to look into it." Honest, polite and it keeps the conversation open.
+:::
+
 **Advanced.** Write the full signposted script of a five-minute talk on your research, mark the stressed syllables of ten key words and record yourself.
 
 ::: {.webex-solution boton="Show solution"}

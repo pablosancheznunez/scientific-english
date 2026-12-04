@@ -1,0 +1,206 @@
+---
+engine: markdown
+---
+
+# Chapter 8. Using AI and translation tools responsibly {#sec-cap8}
+
+::: {.callout-note appearance="default"}
+## Objectives
+- Decide which writing tasks can be supported by machine translation and generative AI, and which cannot.
+- Review machine-generated English critically: meaning, terminology, references and voice.
+- Disclose the use of AI tools according to journal and publisher policies.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Chapter glossary
+[Machine translation](92-glosario.qmd#gl-mt) · [Post-editing](92-glosario.qmd#gl-postediting) · [Hallucinated reference](92-glosario.qmd#gl-hallucinated) · [AI disclosure](92-glosario.qmd#gl-disclosure) · [Authorial voice](92-glosario.qmd#gl-voice)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Downloads
+[Assignment template (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Required reading
+
+::: {.lectura}
+Hosseini, M.; Resnik, D. B.; Holmes, K. (2023). [The ethics of disclosing the use of artificial intelligence tools in writing scholarly manuscripts](https://doi.org/10.1177/17470161231180449). *Research Ethics*, 19(4), 449-465.
+:::
+
+## 1. What the tools can and cannot do
+
+For researchers who write in English as an additional language, machine translation and generative AI can reduce some of the extra effort described in chapter 6. They can also introduce errors that are hard to see precisely because the output sounds fluent.
+
+| Task | Reasonable use | Risk |
+|---|---|---|
+| Translating your own draft | Machine translation followed by careful **post-editing** | Wrong technical terms; changes in meaning that sound natural |
+| Polishing grammar and style | Suggestions you accept or reject one by one | Losing your voice; generic, inflated vocabulary |
+| Summarising your own text (e.g. a first draft of an abstract) | A starting point that you rewrite | Claims stronger than your results |
+| Finding or citing literature | Not recommended without verification | **Invented references** that look real |
+| Writing results or interpreting data | Not acceptable as a substitute for your own analysis | Fabrication; accountability problems |
+
+: Tasks, reasonable uses and risks {#tbl-p8-tasks}
+
+Most publishers agree on two principles: AI tools **cannot be authors** (they cannot take responsibility for the work), and authors **are responsible** for everything in the manuscript, including text produced with tools. Policies differ in what must be disclosed and where, so check the instructions of your target journal.
+
+```{dot}
+//| label: fig-p8-workflow
+//| fig-cap: "A responsible workflow: you write, the tool assists, you verify and disclose."
+//| fig-alt: "Four steps: you write the draft and the analysis; the tool suggests translation or edits; you verify meaning, terms and references; you disclose the use as the journal requires."
+digraph {
+  bgcolor="white"; pad=0.2; rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#1a4d8f", fontname="Helvetica", fontsize=11];
+  edge [color="#45433f"];
+  a [label="You write\ndraft and analysis"]; b [label="Tool suggests\ntranslation or edits"]; c [label="You verify\nmeaning, terms, references", fillcolor="#fff7e0"]; d [label="You disclose\nas the journal requires", fillcolor="#eaf6ef"];
+  a -> b -> c -> d;
+}
+```
+
+## 2. Post-editing: reading machine English critically
+
+**Post-editing** is the careful revision of machine-generated text. Check, in this order:
+
+1. **Meaning**: does each sentence say exactly what you meant? Watch negations, quantities, comparisons and hedges ("may" becoming "will").
+2. **Terminology**: are technical terms the ones used in your field? Tools often pick a general word ("repository" vs "archive", "significant" vs "relevant").
+3. **Claims**: has the strength of your conclusions changed? Fluent rewriting can turn "is associated with" into "leads to".
+4. **References**: every reference must be one you have read. Check DOIs, authors and years; never accept a reference produced by a tool without finding the source.
+5. **Voice**: does it still sound like you and like your field? Remove inflated words that you would not use.
+
+## Laboratorio: post-editing checklist {#lab-p8-check}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Lab · runs in your browser; your text does not leave it
+:::
+
+Paste a paragraph produced or polished with a tool. The lab flags patterns worth a second look: strengthened claims, inflated vocabulary that is frequent in machine-polished text, and citation-like strings to verify. A flag is not proof of anything; it is a reminder to check.
+
+```{ojs}
+//| echo: false
+{
+  const ej = "This pivotal study delves into the intricate landscape of data sharing, demonstrating that open data leads to higher citation rates (Smith et al., 2021). These findings underscore the crucial importance of meticulous data management.";
+  const raiz = html`<div><label style="display:flex;flex-direction:column;font-weight:600;font-size:.9rem;gap:.3rem">Your paragraph<textarea rows="5">${ej}</textarea></label>
+    <div class="pe-out" role="status" aria-live="polite" style="margin-top:.6rem"></div></div>`;
+  const ta = raiz.querySelector("textarea");
+  const INFL = ["delve", "delves", "pivotal", "intricate", "landscape", "underscore", "underscores", "meticulous", "showcase", "showcases", "crucial", "realm", "tapestry", "notably", "commendable", "groundbreaking", "noteworthy"];
+  const CAUSAL = ["leads to", "causes", "results in", "proves", "demonstrates that", "drives"];
+  const pinta = () => {
+    const t = ta.value, l = t.toLowerCase(), out = [];
+    const inf = INFL.filter(w => new RegExp(`\\b${w}\\b`).test(l));
+    if (inf.length) out.push(`<strong>Inflated vocabulary</strong>: ${inf.map(w => `«${w}»`).join(", ")}. Would you write these words yourself? Plain alternatives: <em>examine, important, complex, field, show, careful</em>.`);
+    const cau = CAUSAL.filter(w => l.includes(w));
+    if (cau.length) out.push(`<strong>Causal or strong claims</strong>: ${cau.map(w => `«${w}»`).join(", ")}. Does your design support causation? If not: <em>is associated with, suggests</em>.`);
+    const cites = t.match(/\(([A-Z][A-Za-z\-]+( et al\.)?( (and|&) [A-Z][A-Za-z\-]+)?),? (19|20)\d{2}\)/g) || [];
+    if (cites.length) out.push(`<strong>Citations to verify</strong>: ${cites.join("; ")}. Have you read each source? Check the DOI and that it supports this sentence.`);
+    if (/\b(will|always|never|all|every)\b/i.test(t)) out.push("<strong>Absolute words</strong> (will, always, never, all, every): check whether your original hedge was lost.");
+    raiz.querySelector(".pe-out").innerHTML = out.length ? `<ul>${out.map(x => `<li>${x}</li>`).join("")}</ul>` : `<p class="lab-bien" style="font-weight:600">No obvious flags. Still read it against your original for meaning.</p>`;
+  };
+  ta.addEventListener("input", pinta); pinta();
+  return raiz;
+}
+```
+:::
+
+## 3. Disclosing the use of AI tools
+
+@hosseini2023 argue that disclosure supports transparency and accountability, and that it should say **which tool**, **for what** and **how the output was checked**. A disclosure statement in the methods or acknowledgements might read:
+
+> "We used DeepL (version of March 2025) to translate the first draft from Spanish and ChatGPT (GPT-4o) to suggest edits for grammar and concision in the Introduction and Discussion. All suggestions were reviewed and revised by the authors, who take full responsibility for the content. No AI tool was used to analyse data, generate results or find references."
+
+Adapt it to the journal's instructions: some ask for disclosure only of generative AI, others also of translation tools; some want it in the methods, others in a dedicated section. Grammar checkers built into word processors are usually exempt, but check.
+
+::: {.callout-warning}
+## Confidentiality
+Do not upload unpublished manuscripts you are **reviewing**, confidential data or other people's work to online AI tools: many publishers explicitly prohibit it, and you may breach confidentiality and data protection rules.
+:::
+
+## Worked example
+
+::: {.callout-note appearance="simple" icon="false"}
+## Post-editing a machine-polished paragraph
+**Original (author's draft)**: "Datasets with a licence were reused more often than datasets without one (34% vs 21%), although the difference may reflect other characteristics of the depositors."
+
+**Tool output**: "This pivotal study demonstrates that licensing datasets leads to significantly higher reuse, underscoring the crucial role of licences in the open-science landscape."
+
+**Problems found**: the hedge has gone ("may reflect other characteristics"); a correlation has become a cause ("leads to"); "significantly" suggests a statistical test that was not reported; inflated vocabulary (*pivotal, underscoring, crucial, landscape*); the numbers have disappeared.
+
+**Post-edited**: "Licensed datasets were reused more often than unlicensed ones (34% vs 21%). This difference may partly reflect other characteristics of the depositors, so licensing alone may not explain higher reuse."
+:::
+
+## Graded exercises
+
+**Basic.** Which of these uses would most journals ask you to disclose? (a) the spell checker in your word processor; (b) a generative AI tool that rewrote your discussion; (c) a reference manager.
+
+::: {.webex-solution boton="Show solution"}
+(b). Spell checkers and reference managers are usually exempt; substantial rewriting with generative AI is usually subject to disclosure. Always check the specific policy.
+:::
+
+**Intermediate.** Translate one of your Spanish paragraphs with a machine translation tool and post-edit it with the five checks in section 2. List every change you made and why.
+
+::: {.webex-solution boton="Show solution"}
+Typical changes: technical terms, lost hedges, false friends, word order that sounds natural but changes emphasis. Keeping a list helps you see which errors the tool makes repeatedly.
+:::
+
+**Advanced.** Read the AI policy of two journals in your field and write a disclosure statement that would satisfy both for a manuscript you are preparing.
+
+::: {.webex-solution boton="Show solution"}
+The statement should name the tools and versions, the tasks, the sections affected and how outputs were checked, and state that the authors take responsibility. Place it where both journals ask (often the methods or acknowledgements).
+:::
+
+## Activities
+
+::: {.clasificar #ia-p8-use titulo="Reasonable use or not?" categorias="Reasonable with verification|Not acceptable"}
+- Translating your own draft and post-editing it carefully → Reasonable with verification
+- Asking a tool to write the results section from your raw data → Not acceptable
+- Accepting a list of references generated by a chatbot without checking them → Not acceptable
+- Asking for grammar suggestions and accepting them one by one → Reasonable with verification
+- Uploading a manuscript you are reviewing to get a summary → Not acceptable // It breaches confidentiality.
+:::
+
+::: {.ordenar #ia-p8-post titulo="Order the post-editing checks"}
+1. Meaning
+2. Terminology
+3. Strength of claims
+4. References
+5. Voice
+:::
+
+## Assignment {#reto-e8}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Challenge for chapter 8 · A transparent, tool-assisted paragraph
+1. Write a paragraph of your research in your own words (in English or Spanish).
+2. Use a translation or AI tool to translate or polish it, and post-edit the output with the five checks.
+3. Present the three versions (original, tool output, post-edited) with a table of changes.
+4. Write a disclosure statement for a journal in your field, citing its policy.
+
+**Submission:** use the [assignment template](plantillas/entrega_reto.qmd). This challenge **has no solution in the book**.
+:::
+
+## Self-assessment
+
+Answer all the questions and press **Show answers**. It does not count towards your grade.
+
+::: {.webex-check .webex-box}
+1. Generative AI tools can be listed as authors if they wrote part of the text. {{< torf false >}}
+2. The careful revision of machine-generated text is called {{< fitb "post-editing" "postediting" "post editing" ignorecase=true >}}
+3. Fluent rewriting may change "is associated with" into {{< mcq "\"may be related to\"" "*\"leads to\"" "\"was not associated with\"" >}}
+4. A reference suggested by a chatbot can be cited if it looks plausible. {{< torf false >}}
+5. According to @hosseini2023, a disclosure should say which tool was used, for what, and how the output was {{< fitb "checked" "verified" "reviewed" ignorecase=true >}}
+6. Uploading a manuscript you are reviewing to an online AI tool may breach {{< mcq "copyright only" "*confidentiality" "nothing" >}}
+7. Policies on AI disclosure are identical across all journals. {{< torf false >}}
+8. Why is fluent machine output risky for writers in an additional language?
+
+{{< longmcq "Because it is always grammatically wrong" "*Because errors in meaning or claims are harder to notice when the text sounds natural" "Because journals reject all translated texts" >}}
+:::
+
+::: {.webex-solution boton="Show explanations"}
+- They cannot take responsibility for the work.
+- Revise meaning, terms, claims, references and voice.
+- A correlation becomes a cause.
+- Hallucinated references look real; always find the source.
+- Transparency and accountability.
+- Many publishers prohibit it.
+- Check the instructions of each journal.
+- Fluency hides errors.
+:::

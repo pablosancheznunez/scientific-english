@@ -113,3 +113,30 @@ A phrase used to check you have understood a question. → [Chapter 6](06-presen
 
 ### Linguistic inequality {#gl-inequality}
 The extra costs that the dominance of English imposes on non-native speakers in science. → [Chapter 6](06-presenting.qmd)
+
+### Specific aims {#gl-aims}
+The short list of measurable objectives at the heart of a proposal, often presented on a single page. → [Chapter 7](07-proposals.qmd)
+
+### Deliverable {#gl-deliverable}
+A concrete output that a project promises to produce (a dataset, a tool, a report). → [Chapter 7](07-proposals.qmd)
+
+### Measurable verb {#gl-measurable}
+A verb that makes clear when an aim has been achieved: determine, quantify, compare, test, develop and validate. → [Chapter 7](07-proposals.qmd)
+
+### Overclaiming {#gl-overclaiming}
+Promising or claiming more than the design or the evidence can support. → [Chapter 7](07-proposals.qmd)
+
+### Machine translation {#gl-mt}
+Automatic translation of text by software, such as DeepL or Google Translate. → [Chapter 8](08-ai-tools.qmd)
+
+### Post-editing {#gl-postediting}
+Careful human revision of machine-generated text for meaning, terminology, claims, references and voice. → [Chapter 8](08-ai-tools.qmd)
+
+### Hallucinated reference {#gl-hallucinated}
+A citation produced by an AI tool that looks plausible but does not exist or does not support the claim. → [Chapter 8](08-ai-tools.qmd)
+
+### AI disclosure {#gl-disclosure}
+A statement in a manuscript that says which AI tools were used, for what and how their output was checked. → [Chapter 8](08-ai-tools.qmd)
+
+### Authorial voice {#gl-voice}
+The recognisable way in which an author writes, which heavy machine editing can flatten. → [Chapter 8](08-ai-tools.qmd)

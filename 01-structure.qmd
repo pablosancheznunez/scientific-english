@@ -82,6 +82,12 @@ The second version states the gap, the method, numbers and a conclusion a reader
 Move 2, establishing a niche: there is no gap or problem that justifies the survey (for example, "However, little is known about…").
 :::
 
+**Intermediate.** Put these abstract sentences in the usual order: (a) "We surveyed 500 researchers." (b) "Data sharing remains rare in the humanities." (c) "Sharing was associated with career stage." (d) "Little is known about why."
+
+::: {.webex-solution boton="Show solution"}
+(b) context, (d) gap, (a) method, (c) result. A conclusion sentence with the implication would complete the abstract.
+:::
+
 **Advanced.** Rewrite the abstract of one of your papers as a structured abstract of no more than 250 words, with numbers in the results.
 
 ::: {.webex-solution boton="Show solution"}

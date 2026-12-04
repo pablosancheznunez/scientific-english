@@ -105,6 +105,12 @@ Changes: *prove* → *suggest*; *causes* → *is associated with*; the alternati
 For example: "In our tests, this method outperformed the three approaches we compared it with." It states the evidence instead of asserting certainty.
 :::
 
+**Intermediate.** Choose the hedge that fits a correlational result: "These results ___ that open data increases citations." (prove / suggest / show beyond doubt)
+
+::: {.webex-solution boton="Show solution"}
+"suggest". A correlation cannot prove causation; "suggest" signals appropriate caution without sounding unsure of the data.
+:::
+
 **Advanced.** Take the conclusions of a paper in your field and rewrite them so that each claim matches the strength of its evidence.
 
 ::: {.webex-solution boton="Show solution"}

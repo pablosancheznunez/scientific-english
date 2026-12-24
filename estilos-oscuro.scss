@@ -42,3 +42,12 @@ blockquote, .blockquote { color: #d0d6dd; border-left-color: $primary; }
 
 /* Código dentro de títulos */
 h1 code, h2 code, h3 code, h4 code, th code, figcaption code, .figure-caption code, caption code { background-color: transparent !important; color: inherit !important; }
+
+/* Citas distinguibles sin depender del color (WCAG 1.4.1) */
+a[role="doc-biblioref"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+/* Mensajes de los laboratorios */
+.lab-bien { color: #5fd38a; } .lab-medio { color: #f0c050; } .lab-mal { color: #ff8a7a; }
+
+/* Campos de texto de los laboratorios legibles en modo oscuro */
+.laboratorio textarea, .laboratorio input[type="text"], .laboratorio input:not([type]) { color: #f0f0f0; background-color: #2b2b2b; border: 1px solid #777; }

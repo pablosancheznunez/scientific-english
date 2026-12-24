@@ -140,3 +140,27 @@ A statement in a manuscript that says which AI tools were used, for what and how
 
 ### Authorial voice {#gl-voice}
 The recognisable way in which an author writes, which heavy machine editing can flatten. → [Chapter 8](08-ai-tools.qmd)
+
+### Synthesis {#gl-synthesis}
+Combining the findings of several studies around an idea, comparing and contrasting them, instead of summarising them one by one. → [Chapter 9](09-literature-review.qmd)
+
+### Integral citation {#gl-integral}
+Citation in which the cited author is part of the sentence: Smith (2019) argues that… → [Chapter 9](09-literature-review.qmd)
+
+### Non-integral citation {#gl-nonintegral}
+Citation in which the author appears only in brackets, foregrounding the finding: … (Smith, 2019). → [Chapter 9](09-literature-review.qmd)
+
+### Conference abstract {#gl-conf-abstract}
+Short text (usually 200-500 words) submitted to a conference to propose a presentation; it is evaluated by a committee. → [Chapter 10](10-abstracts-preprints.qmd)
+
+### Extended abstract {#gl-extended}
+Two- to four-page summary of a study submitted to some conferences and often published in proceedings. → [Chapter 10](10-abstracts-preprints.qmd)
+
+### Short paper {#gl-short-paper}
+Peer-reviewed paper of about four to six pages published in conference proceedings, focused on one contribution. → [Chapter 10](10-abstracts-preprints.qmd)
+
+### Preprint {#gl-preprint}
+Version of a paper shared publicly on a preprint server, usually before peer review. → [Chapter 10](10-abstracts-preprints.qmd)
+
+### Version of record {#gl-vor}
+The final, peer-reviewed and published version of an article. → [Chapter 10](10-abstracts-preprints.qmd)

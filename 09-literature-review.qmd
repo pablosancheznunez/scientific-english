@@ -1,0 +1,235 @@
+---
+engine: markdown
+---
+
+# Chapter 9. Writing the literature review {#sec-cap9}
+
+::: {.callout-note appearance="default"}
+## Objectives
+- Organise a literature review around ideas and arguments rather than around individual studies.
+- Use integral and non-integral citations, reporting verbs and tense to position yourself in relation to other researchers.
+- Write synthesis paragraphs that compare, contrast and identify gaps.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Chapter glossary
+[Synthesis](92-glosario.qmd#gl-synthesis) · [Integral citation](92-glosario.qmd#gl-integral) · [Non-integral citation](92-glosario.qmd#gl-nonintegral) · [Reporting verb](92-glosario.qmd#gl-reporting) · [Research gap](92-glosario.qmd#gl-gap)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Downloads
+[Assignment template (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Required reading
+
+::: {.lectura}
+Pautasso, M. (2013). [Ten simple rules for writing a literature review](https://doi.org/10.1371/journal.pcbi.1003149). *PLoS Computational Biology*, 9(7), e1003149.
+:::
+
+### Further reading {.unnumbered}
+
+- @hyland1999 — How citation practices differ across disciplines and what they reveal about writers' stance.
+- @kwan2006 — The typical structure of literature reviews in doctoral theses.
+
+## 1. A review is an argument, not a list
+
+The most common weakness of literature reviews written by early-career researchers is the **list**: one paragraph per study, each starting with an author's name. The reader learns what each study did but not what the field knows, where researchers disagree or why your study is needed. A good review is organised by **themes, debates or methods**, and every paragraph makes a **point** that the studies support.
+
+| List (study by study) | Synthesis (idea by idea) |
+|---|---|
+| *Smith (2019) studied open access and citations. She found a positive effect. Jones (2020) also studied citations and found no effect. Lee (2021) analysed 500 articles…* | *Evidence on the open access citation advantage is mixed. Studies based on observational data generally report a positive association (Lee, 2021; Smith, 2019), whereas the only randomised trial found no effect (Jones, 2020), suggesting that self-selection may explain part of the advantage.* |
+
+: From listing to synthesising {#tbl-se9-synthesis}
+
+@kwan2006 found that literature reviews in doctoral theses tend to repeat the moves of the introduction (chapter 1): **establishing** what is known about a theme, **creating a niche** by pointing to limitations or gaps, and **occupying the niche** by linking the gap to your own research. A long review may cycle through these moves several times, one theme at a time.
+
+```{dot}
+//| label: fig-se9-structure
+//| fig-cap: "A thematic literature review: each theme ends by pointing to what is missing, and the gaps lead to your research questions."
+//| fig-alt: "Three theme boxes side by side, each containing three steps: what is known, how studies agree or disagree, and what is missing. Arrows from the three 'what is missing' steps converge on a final box: your research questions."
+digraph {
+  bgcolor="white"; pad=0.2; rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#1a4d8f", fontname="Helvetica", fontsize=10];
+  edge [color="#45433f"];
+  t1 [label="Theme 1\nknown → debate → gap"]; t2 [label="Theme 2\nknown → debate → gap"]; t3 [label="Theme 3\nknown → debate → gap"];
+  rq [label="Your research questions", fillcolor="#eaf6ef"];
+  t1 -> rq; t2 -> rq; t3 -> rq;
+}
+```
+
+## 2. Citation forms: who is the subject?
+
+How you cite places the emphasis either on the **researcher** or on the **finding** [@hyland1999]:
+
+| Form | Example | Emphasis | Typical use |
+|---|---|---|---|
+| **Integral** | *Smith (2019) argues that…* | The researcher | Discussing a specific position or contrasting authors |
+| **Non-integral** | *Open access is associated with more citations (Smith, 2019; Lee, 2021).* | The finding | Summarising established knowledge; grouping several studies |
+
+: Integral and non-integral citations {#tbl-se9-forms}
+
+Hyland observed that the humanities and social sciences use more integral citations and reporting verbs, while the natural sciences prefer non-integral citations that foreground the result. A review made only of integral citations reads like a list; one made only of non-integral citations hides important disagreements. Mix them deliberately.
+
+### Reporting verbs and stance
+
+Reporting verbs are not interchangeable: they show **your** attitude to the cited claim (chapter 3 on hedging and stance).
+
+| Your stance | Verbs | Example |
+|---|---|---|
+| Neutral | *describe, examine, report, note, observe* | *Lee (2021) reports a 20% difference.* |
+| Accepting the claim | *show, demonstrate, establish, confirm* | *Lee (2021) shows that…* (you treat it as true) |
+| Tentative (the author's claim) | *suggest, propose, argue, claim, hypothesise* | *Lee (2021) suggests that…* |
+| Distancing or critical | *claim, assert, allege, overlook, fail to* | *Lee (2021) claims… but overlooks…* |
+
+: Reporting verbs signal stance {#tbl-se9-verbs}
+
+::: {.callout-tip}
+## Tense in the literature review
+- **Present simple** for general knowledge and for what a text says or argues: *Open science **is** widely promoted; Smith (2019) **argues** that…*
+- **Past simple** for what a specific study did or found: *Lee (2021) **analysed** 500 articles and **found**…*
+- **Present perfect** for a body of research up to now: *Several studies **have examined**…; little attention **has been paid** to…*
+:::
+
+## Lab: list or synthesis? {#lab-se9-synthesis}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Lab · runs in your browser; your text does not leave it
+:::
+
+Paste a paragraph of your literature review. The lab counts integral and non-integral citations, sentences that start with an author's name, and synthesis markers (contrast, comparison, gaps). It is a rough guide: it looks for patterns, not meaning.
+
+```{ojs}
+//| echo: false
+{
+  const ejemplo = "Smith (2019) studied open access and citations in biology. She found a positive effect. Jones (2020) analysed physics articles and found no effect. Lee (2021) examined 500 articles in sociology. Lee found that open access articles received more citations.";
+  const marcadores = ["however", "whereas", "while", "in contrast", "similarly", "likewise", "by contrast", "although", "despite", "nevertheless", "in line with", "consistent with", "contrary to", "few studies", "little is known", "little attention", "remains unclear", "has not been", "have not been", "gap", "suggesting", "taken together", "overall"];
+  const raiz = html`<div><label for="se9-txt" class="form-label">Your paragraph</label>
+    <textarea id="se9-txt" class="form-control" rows="6">${ejemplo}</textarea>
+    <div role="status" aria-live="polite" class="se9-out" style="margin-top:.7rem"></div></div>`;
+  const pinta = () => {
+    const t = raiz.querySelector("textarea").value;
+    const frases = t.split(/(?<=[.!?])\s+/).filter(s => s.trim().length > 3);
+    const integral = (t.match(/\b[A-Z][a-zA-Z'’-]+(?: (?:et al\.|and|&) [A-Z]?[a-zA-Z'’.-]*)? \((?:19|20)\d\d[a-z]?\)/g) || []).length;
+    const noint = (t.match(/\((?:[A-Z][^()]*?,\s*(?:19|20)\d\d[a-z]?;?\s*)+\)/g) || []).length;
+    const inicioAutor = frases.filter(s => /^[A-Z][a-zA-Z'’-]+(?: et al\.| and [A-Z][a-zA-Z'’-]+)? (\((?:19|20)\d\d\)|found|showed|studied|analysed|analyzed|examined|reported)/.test(s.trim())).length;
+    const tl = t.toLowerCase(), m = marcadores.filter(w => tl.includes(w));
+    const pct = frases.length ? Math.round(100 * inicioAutor / frases.length) : 0;
+    const veredicto = pct >= 50 && m.length < 2 ? ["lab-mal", "This reads like a list. Start sentences with ideas, group studies that agree, and contrast those that do not."]
+      : m.length >= 2 ? ["lab-bien", "Good signs of synthesis: you compare, contrast or point to gaps."]
+      : ["lab-medio", "Add explicit links between studies (however, similarly, in contrast) and end with what remains unknown."];
+    raiz.querySelector(".se9-out").innerHTML = `<ul>
+      <li>Sentences: <strong>${frases.length}</strong> · starting with an author: <strong>${inicioAutor}</strong> (${pct}%)</li>
+      <li>Integral citations: <strong>${integral}</strong> · non-integral citations: <strong>${noint}</strong></li>
+      <li>Synthesis markers: <strong>${m.length}</strong>${m.length ? " (" + m.join(", ") + ")" : ""}</li></ul>
+      <p class="${veredicto[0]}">${veredicto[1]}</p>`;
+  };
+  raiz.addEventListener("input", pinta); pinta();
+  return raiz;
+}
+```
+
+Try rewriting the example so that it begins with *Evidence on the open access citation advantage is mixed.*
+:::
+
+## 3. Writing a synthesis paragraph
+
+A synthesis paragraph usually follows this pattern:
+
+1. **Topic sentence**: the point the paragraph makes, in your own words.
+2. **Evidence**: studies that support it, grouped (non-integral citations).
+3. **Complication**: studies that disagree or limitations of the evidence (integral citations are useful here).
+4. **Evaluation**: your interpretation of the disagreement.
+5. **Gap or link**: what remains unknown and how it connects to your study.
+
+> *Research on data sharing policies has focused mainly on journals in the life sciences (Kim, 2018; Ortega, 2020; Park & Lee, 2022). These studies consistently report that mandatory policies increase the proportion of articles with available data. However, Torres (2023) found that compliance in the social sciences was below 30% even under mandatory policies, and noted that many statements simply offered data "upon request". This suggests that policy type alone does not explain sharing behaviour. **Little is known**, however, about how disciplinary norms in the humanities shape compliance, which is the focus of the present study.*
+
+## Worked example
+
+::: {.callout-note appearance="simple" icon="false"}
+## Turning a list into a review
+A doctoral student's draft contains twelve paragraphs, each summarising one article on preprints.
+
+1. **Extraction table**: for each article, she notes the field, method, main finding and limitation (as in a systematic review).
+2. **Themes**: grouping the findings reveals three themes: growth of preprints, their citation and use, and concerns about quality.
+3. **Rewriting**: each theme becomes a section of two or three synthesis paragraphs with topic sentences; most citations become non-integral; integral citations are kept for the two studies with opposing conclusions.
+4. **Gaps**: each section ends with what remains unknown, and the three gaps lead to her research questions.
+5. **Check**: the lab shows that sentences starting with an author fell from 80% to 15%.
+:::
+
+## Graded exercises
+
+**Basic.** Rewrite this list as one synthesis sentence: *García (2018) found that PhD students use Google Scholar first. Brown (2020) found the same. Ito (2021) found that students in engineering prefer Scopus.*
+
+::: {.webex-solution boton="Show solution"}
+For example: *Most doctoral students start their searches in Google Scholar (Brown, 2020; García, 2018), although engineering students appear to prefer Scopus (Ito, 2021).*
+:::
+
+**Intermediate.** Choose an appropriate reporting verb for each case: (a) a well-established finding you accept; (b) a controversial claim you doubt; (c) a neutral description of a study's method.
+
+::: {.webex-solution boton="Show solution"}
+(a) *show / demonstrate / establish*; (b) *claim / assert* (and then explain why you doubt it); (c) *examine / analyse / describe*.
+:::
+
+**Advanced.** Take a section of your own literature review, analyse it with the lab and rewrite it following the five-step synthesis paragraph.
+
+::: {.webex-solution boton="Show solution"}
+Check that every paragraph opens with a claim of yours, that studies are grouped where they agree, that disagreements are explained rather than listed, and that the section ends with a gap linked to your study.
+:::
+
+## Activities
+
+::: {.clasificar #ia-se9-form titulo="Integral or non-integral citation?" categorias="Integral|Non-integral"}
+- Smith (2019) argues that preprints accelerate science. → Integral
+- Preprints have grown rapidly since 2013 (Fraser et al., 2021). → Non-integral
+- According to Lee (2021), most researchers read preprints. → Integral
+- Several studies report similar trends (Kim, 2018; Park, 2022). → Non-integral
+:::
+
+::: {.clasificar #ia-se9-stance titulo="What stance does the reporting verb signal?" categorias="Neutral|Accepting|Tentative|Distancing"}
+- Lee (2021) reports a 20% increase. → Neutral
+- Lee (2021) demonstrates that the effect is robust. → Accepting
+- Lee (2021) suggests that the effect may be smaller in the humanities. → Tentative
+- Lee (2021) claims that the effect is universal, but… → Distancing
+:::
+
+## Assignment {#reto-se9}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Chapter 9 assignment · A thematic literature review
+1. Select 8-12 studies on your research topic and complete an extraction table.
+2. Identify two or three themes and write a short review (800-1000 words) organised by themes.
+3. Use at least one integral and one non-integral citation per paragraph and choose reporting verbs deliberately.
+4. Analyse your text with the lab and explain the changes you made.
+
+**Submission:** using the [assignment template](plantillas/entrega_reto.qmd). This assignment **has no solution in the book**.
+:::
+
+## Self-assessment
+
+Answer all questions and press **Show answers**. It does not count towards your grade.
+
+::: {.webex-check .webex-box}
+1. A good literature review is organised by {{< mcq "publication date" "*themes or debates" "author surname" >}}
+2. *Open access is associated with more citations (Smith, 2019)* is an example of {{< mcq "integral citation" "*non-integral citation" "direct quotation" >}}
+3. The verb *claim* usually signals that the writer {{< mcq "accepts the claim" "*keeps a distance from the claim" "is describing a method" >}}
+4. To describe what a specific study found, writers usually use the {{< mcq "present perfect" "*past simple" "future" >}}
+5. Starting every sentence with an author's name produces synthesis. {{< torf false >}}
+6. The humanities and social sciences tend to use more integral citations than the natural sciences. {{< torf true >}}
+7. The step of a synthesis paragraph that states what remains unknown identifies the research {{< fitb "gap" ignorecase=true >}}
+8. Why should a literature review end its sections with a gap?
+
+{{< longmcq "Because journals require it" "*Because the gaps justify and lead to your research questions" "Because it makes the review longer" >}}
+:::
+
+::: {.webex-solution boton="Show explanations"}
+- Each paragraph makes a point supported by several studies.
+- The finding is the subject; the authors go in brackets.
+- *Claim* attributes responsibility to the cited author.
+- *Lee (2021) found…*
+- It produces a list.
+- Hyland observed this pattern across disciplines.
+- The gap creates the niche.
+- The review prepares the reader for your study.
+:::

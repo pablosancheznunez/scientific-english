@@ -1,0 +1,229 @@
+---
+engine: markdown
+---
+
+# Chapter 10. Conference abstracts, short papers and preprints {#sec-cap10}
+
+::: {.callout-note appearance="default"}
+## Objectives
+- Write conference abstracts and short papers that fit strict word limits and persuade reviewers.
+- Adapt the same study to different short genres: structured abstract, extended abstract, short paper.
+- Post and update preprints responsibly, and write about them accurately.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Chapter glossary
+[Conference abstract](92-glosario.qmd#gl-conf-abstract) · [Extended abstract](92-glosario.qmd#gl-extended) · [Short paper](92-glosario.qmd#gl-short-paper) · [Preprint](92-glosario.qmd#gl-preprint) · [Version of record](92-glosario.qmd#gl-vor)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Downloads
+[Assignment template (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Required reading
+
+::: {.lectura}
+Andrade, C. (2011). [How to write a good abstract for a scientific paper or conference presentation](https://doi.org/10.4103/0019-5545.82558). *Indian Journal of Psychiatry*, 53(2), 172-175.
+:::
+
+### Further reading {.unnumbered}
+
+- @fraser2021 — How preprints changed the dissemination of research during the COVID-19 pandemic, and what that means for science communication.
+
+## 1. The conference abstract: a proposal under pressure
+
+A conference abstract is often written **before** the study is finished, read in less than a minute by a reviewer who scores dozens of submissions, and limited to 200-500 words. Unlike a journal abstract, which summarises a paper, a conference abstract is a **proposal**: it must convince the committee that the work is relevant, sound and ready to present.
+
+| Element | What reviewers look for | Useful phrases |
+|---|---|---|
+| **Background and gap** | Why the topic matters and what is missing (one or two sentences) | *Despite growing interest in X, little is known about Y.* |
+| **Aim** | A clear objective or research question | *This study examines whether…* |
+| **Methods** | Design, data and analysis in enough detail to judge feasibility | *We analysed 1,200 articles indexed in OpenAlex using…* |
+| **Results** | Concrete findings, with numbers, or preliminary results | *Preliminary results show that 62% of…* |
+| **Conclusion and contribution** | What is new and why the audience should care | *These findings suggest that…; the study contributes…* |
+
+: Structure of a conference abstract {#tbl-se10-structure}
+
+@andrade2011 lists frequent problems: abstracts that only describe the background, results promised but not given (*Results will be discussed*), conclusions that do not follow from the results, and information that contradicts the full text. In conference abstracts, the most damaging is the empty results section.
+
+::: {.callout-warning}
+## "Results will be presented at the conference"
+This sentence tells reviewers that you have nothing yet. If your study is ongoing, report **preliminary** results or describe precisely what you will have by the conference (*data collection was completed in March; the analysis of the 40 interviews will be finished by June*).
+:::
+
+## 2. Writing to a word limit
+
+Word limits force choices. Some strategies that save words without losing meaning:
+
+| Instead of | Write |
+|---|---|
+| *In the present study, we aimed to investigate whether* | *We examined whether* |
+| *It is important to note that the results showed that there was a significant increase* | *Citations increased significantly* |
+| *A total of 250 participants took part in the study* | *Participants (n = 250)* |
+| *due to the fact that* | *because* |
+| *in order to* | *to* |
+
+: Saving words {#tbl-se10-words}
+
+Concision is also a matter of **choosing**: one main finding is better than five half-explained results (chapter 2 on clear sentences).
+
+## Lab: abstract budget {#lab-se10-budget}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Lab · runs in your browser; your text does not leave it
+:::
+
+Write each part of your abstract and set the word limit of the call. The lab counts words per part, checks the total and flags common problems: no numbers in the results, results "to be discussed", or a background that takes up too much space.
+
+```{ojs}
+//| echo: false
+{
+  const partes = [["Background", "Open access is widely promoted by research funders. However, it is unclear whether open access articles in the humanities receive more citations than closed articles."],
+    ["Aim", "We examined the citation advantage of open access in Spanish humanities journals."],
+    ["Methods", "We analysed 1,200 articles published between 2015 and 2020 in 40 journals indexed in OpenAlex, using negative binomial regression controlling for journal and year."],
+    ["Results", "Open access articles received 18% more citations (IRR = 1.18; 95% CI 1.05-1.33). The advantage was larger for articles in English."],
+    ["Conclusion", "Open access is associated with a modest citation advantage in the humanities, which may partly reflect the language of publication."]];
+  const raiz = html`<div><label for="se10-lim" class="form-label">Word limit</label>
+    <input id="se10-lim" type="number" class="form-control form-control-sm" style="max-width:8rem" value="150" min="50" max="600" step="10">
+    <div style="display:grid;gap:.5rem;margin-top:.6rem">${partes.map(([n, v], i) => `<label style="display:flex;flex-direction:column;font-weight:600;font-size:.85rem;gap:.2rem">${n}<textarea rows="2" data-i="${i}" style="font-weight:400">${v}</textarea></label>`).join("")}</div>
+    <div role="status" aria-live="polite" class="se10-out" style="margin-top:.7rem"></div></div>`;
+  const cuenta = s => s.trim().split(/\s+/).filter(Boolean).length;
+  const pinta = () => {
+    const lim = +raiz.querySelector("#se10-lim").value || 150;
+    const ts = [...raiz.querySelectorAll("textarea")].map(t => t.value);
+    const n = ts.map(cuenta), tot = n.reduce((a, b) => a + b, 0);
+    const avisos = [];
+    if (!/\d/.test(ts[3])) avisos.push("The results contain no numbers: add at least one key figure.");
+    if (/will be (discussed|presented|reported)/i.test(ts[3] + ts[4])) avisos.push("Avoid “will be discussed/presented”: state your (preliminary) findings.");
+    if (tot && n[0] / tot > 0.3) avisos.push(`The background takes ${Math.round(100 * n[0] / tot)}% of the words: cut it to one or two sentences.`);
+    if (!n[4]) avisos.push("Add a conclusion that states your contribution.");
+    raiz.querySelector(".se10-out").innerHTML = `<p>${partes.map((p, i) => `${p[0]}: <strong>${n[i]}</strong>`).join(" · ")}</p>
+      <p class="${tot <= lim ? "lab-bien" : "lab-mal"}"><strong>${tot} / ${lim} words</strong> ${tot <= lim ? "· within the limit" : `· cut ${tot - lim} words`}</p>
+      ${avisos.length ? `<ul>${avisos.map(a => `<li class="lab-medio">${a}</li>`).join("")}</ul>` : `<p class="lab-bien">No common problems detected.</p>`}`;
+  };
+  raiz.addEventListener("input", pinta); pinta();
+  return raiz;
+}
+```
+:::
+
+## 3. Extended abstracts and short papers
+
+Some conferences, particularly in computer science, information science and engineering, ask for **extended abstracts** (two to four pages) or **short papers** (four to six pages) that are peer reviewed and published in proceedings. They follow the logic of a full article (chapter 1) in compressed form:
+
+- **One contribution**, stated in the introduction: *The contribution of this paper is…*
+- A short **related work** section that synthesises rather than lists (chapter 9).
+- **Methods** detailed enough to judge the work; secondary details go to a repository or appendix.
+- **One or two figures** that carry the main result.
+- **Limitations and future work** in a few sentences.
+
+Check whether publishing a short paper in proceedings affects your plans to publish the full study in a journal: some journals accept extended versions of conference papers if a substantial part (often around 30%) is new, others do not. Read the policies of both.
+
+## 4. Preprints
+
+A **preprint** is a version of a paper shared publicly, usually before peer review, on a server such as arXiv, bioRxiv, medRxiv, SocArXiv, PsyArXiv or SciELO Preprints. Preprints make research available quickly, establish priority and allow feedback before publication. @fraser2021 showed how central they became during the COVID-19 pandemic, and also how often media and the public treated unreviewed preprints as established findings.
+
+| Good practice | Why |
+|---|---|
+| Check the **journal's preprint policy** before posting | Most journals accept preprints, but some restrict them |
+| Choose a **licence** (often CC BY) | Determines how others can reuse the text |
+| Write clearly that it is **not peer reviewed** | Avoids misunderstandings, especially for health topics |
+| **Update** the preprint with new versions and link it to the **version of record** when published | Readers find the final, reviewed version |
+| Cite preprints as preprints | *Author (2025). Title [Preprint]. Server. https://doi.org/…* |
+
+: Good practices with preprints {#tbl-se10-preprints}
+
+When writing **about** a preprint, use appropriate hedging (chapter 3): *A recent preprint, which has not yet been peer reviewed, suggests that…*
+
+## Worked example
+
+::: {.callout-note appearance="simple" icon="false"}
+## From a 600-word draft to a 250-word abstract
+A doctoral student wants to submit to an international conference with a 250-word limit. Her draft has 600 words: 300 of background, a list of methods and "results will be presented".
+
+1. **Background**: reduced to two sentences with the gap (*Despite… little is known about…*).
+2. **Aim**: one sentence with the research question.
+3. **Methods**: design, data, sample size and analysis in two sentences.
+4. **Results**: she runs the analysis on the first 60% of the data and reports two preliminary figures.
+5. **Contribution**: one sentence on what is new for the conference audience.
+6. **Check**: the lab shows 246 words and no warnings. The abstract is accepted for an oral presentation.
+:::
+
+## Graded exercises
+
+**Basic.** Shorten this sentence to fewer than ten words: *In the present study, we aimed to investigate whether there is a relationship between the use of social media and the number of citations.*
+
+::: {.webex-solution boton="Show solution"}
+For example: *We examined whether social media use predicts citations.* (8 words)
+:::
+
+**Intermediate.** Rewrite this results section for an ongoing study: *Results will be discussed at the conference.*
+
+::: {.webex-solution boton="Show solution"}
+For example: *Preliminary analysis of 25 of the 40 interviews shows three recurring themes: lack of time, unclear policies and fear of misuse of data. The full analysis will be completed by May 2026.*
+:::
+
+**Advanced.** Find the call for papers of a conference in your field and write an abstract for it that respects the word limit and the required structure. Ask a colleague to score it with the call's criteria.
+
+::: {.webex-solution boton="Show solution"}
+Compare your abstract with the evaluation criteria (relevance, originality, methods, clarity). Check that each criterion is explicitly addressed in the text, and that the title states the main finding or question.
+:::
+
+## Activities
+
+::: {.clasificar #ia-se10-part titulo="Which part of the abstract is it?" categorias="Background|Aim|Methods|Results|Conclusion"}
+- We analysed 1,200 articles from 40 journals using negative binomial regression. → Methods
+- Despite growing interest in preprints, little is known about their use in the humanities. → Background
+- Open access articles received 18% more citations. → Results
+- This study examines whether preprints are cited in policy documents. → Aim
+- These findings suggest that language mediates the open access advantage. → Conclusion
+:::
+
+::: {.clasificar #ia-se10-practice titulo="Good or poor practice with preprints?" categorias="Good practice|Poor practice"}
+- Linking the preprint to the published article once it appears → Good practice
+- Presenting a preprint's findings in the media as confirmed → Poor practice
+- Checking the journal's preprint policy before posting → Good practice
+- Posting a preprint without any licence → Poor practice
+:::
+
+## Assignment {#reto-se10}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Chapter 10 assignment · One study, three short genres
+1. Choose a study of yours (finished or in progress).
+2. Write a conference abstract of 250 words with the structure described in section 1 and check it with the lab.
+3. Write a 100-word version for a poster or lightning talk and a 50-word plain-language summary for a preprint announcement.
+4. Explain in a short paragraph what you changed between versions and why.
+
+**Submission:** using the [assignment template](plantillas/entrega_reto.qmd). This assignment **has no solution in the book**.
+:::
+
+## Self-assessment
+
+Answer all questions and press **Show answers**. It does not count towards your grade.
+
+::: {.webex-check .webex-box}
+1. A conference abstract is best understood as a {{< mcq "summary of a published paper" "*proposal to the committee" "literature review" >}}
+2. *Results will be discussed at the conference* is an effective final sentence. {{< torf false >}}
+3. *In order to* can usually be shortened to {{< fitb "to" ignorecase=true >}}
+4. A preprint is usually shared {{< mcq "after peer review" "*before peer review" "only with reviewers" >}}
+5. All journals refuse manuscripts that have been posted as preprints. {{< torf false >}}
+6. The final, published version of an article is called the version of {{< fitb "record" ignorecase=true >}}
+7. When writing about a preprint, it is good practice to say that it has not been peer reviewed. {{< torf true >}}
+8. What should the results section of an abstract for an ongoing study contain?
+
+{{< longmcq "Nothing, until the study is finished" "*Preliminary findings or a precise description of what will be available" "Only the hypotheses" >}}
+:::
+
+::: {.webex-solution boton="Show explanations"}
+- It must persuade reviewers that the work is relevant and ready.
+- It signals that there are no results yet.
+- Concision saves words for content.
+- It is shared publicly before or in parallel with review.
+- Most journals accept preprints; check each policy.
+- It is the reviewed and published version.
+- Readers need to know its status.
+- Reviewers need concrete evidence of progress.
+:::

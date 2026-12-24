@@ -17,3 +17,9 @@ blockquote, .blockquote { color: #3f4a54; border-left-color: #000e78; }
 
 /* Contraste AA para pies de figura y textos atenuados */
 .figure-caption, figcaption, .quarto-figure figcaption, .text-muted, .figure .caption, table caption, caption { color: #4a5560 !important; }
+
+/* Citas distinguibles sin depender del color (WCAG 1.4.1) */
+a[role="doc-biblioref"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+/* Mensajes de los laboratorios */
+.lab-bien { color: #1a7f37; } .lab-medio { color: #8a5d00; } .lab-mal { color: #a52a1a; }

@@ -50,6 +50,8 @@ book:
     - 06-presenting.qmd
     - 07-proposals.qmd
     - 08-ai-tools.qmd
+    - 09-literature-review.qmd
+    - 10-abstracts-preprints.qmd
   appendices:
   - 90-phrasebank.qmd
   - 94-laboratorio.qmd

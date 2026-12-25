@@ -1,0 +1,206 @@
+---
+engine: markdown
+---
+
+# Chapter 11. Writing the methods and results {#sec-cap11}
+
+::: {.callout-note appearance="default"}
+## Objectives
+- Write a methods section that another researcher could follow to reproduce the study.
+- Report results objectively, in a logical order, with the statistics readers need.
+- Use tense, voice and reporting verbs appropriately in both sections.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Chapter glossary
+[Methods section](92-glosario.qmd#gl-methods) · [Results section](92-glosario.qmd#gl-results) · [Reporting guideline](92-glosario.qmd#gl-reporting-guideline) · [Passive voice](92-glosario.qmd#gl-passive) · [Effect size](92-glosario.qmd#gl-effect-size)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Downloads
+[Assignment template (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Required reading
+
+::: {.lectura}
+Annesley, T. M. (2010). [Who, what, when, where, how, and why: The ingredients in the recipe for a successful methods section](https://doi.org/10.1373/clinchem.2010.146589). *Clinical Chemistry*, 56(6), 897-901.
+:::
+
+### Further reading {.unnumbered}
+
+- @annesley2010results — The results section should present the findings in a logical sequence that answers the questions set out in the introduction, without interpretation and without hiding unfavourable data.
+
+## 1. The methods: a recipe others can follow
+
+@annesley2010methods compares the methods section to a recipe: it must say **who** (participants, materials, data sources), **what** (variables and measures), **when** and **where** (setting and period), **how** (procedures and analyses) and **why** (the reasons for key choices). The test is simple: could a competent colleague repeat your study from this section alone?
+
+| Subsection | Typical content | Useful phrases |
+|---|---|---|
+| **Design** | Type of study and overall approach | *This cross-sectional study examined…* |
+| **Data or participants** | Sources, inclusion criteria, sample size and its justification | *We retrieved all articles indexed in… between 2015 and 2024.* |
+| **Variables and measures** | Definitions, instruments, coding | *Open access status was determined using…* |
+| **Procedure** | Steps in order | *First, … Then, … Finally, …* |
+| **Analysis** | Tests, models, software and versions | *Analyses were performed in R 4.4 with the package…* |
+| **Ethics and openness** | Approval, consent, data and code availability | *Data and code are available at [repository DOI].* |
+
+: Structure of a methods section {#tbl-c11-methods}
+
+::: {.callout-tip}
+## Follow a reporting guideline
+Many fields have **reporting guidelines** that list what to include: CONSORT for trials, STROBE for observational studies, PRISMA for systematic reviews, COREQ for qualitative research. The EQUATOR Network keeps an up-to-date catalogue. Even when a journal does not require one, a guideline is an excellent checklist.
+:::
+
+## 2. The results: what you found, not what it means
+
+The results section reports **findings**, organised to answer the research questions in order. Interpretation belongs in the discussion (chapter 12).
+
+- **Start each paragraph with the finding**, then give the numbers: *Open access articles received more citations than closed ones (median 12 vs 8; Mann-Whitney U = …, p < .001).*
+- **Report effect sizes and uncertainty** (confidence intervals), not only p-values.
+- **Do not repeat** in the text every number in a table; point to the table and highlight what matters.
+- **Report all planned analyses**, including those that did not support your hypothesis.
+
+## 3. Tense and voice
+
+| Section | Main tense | Why |
+|---|---|---|
+| Methods | **Past** (*we collected, data were coded*) | It describes what was done |
+| Results | **Past** for findings (*citations increased*) | It describes what was observed |
+| Results | **Present** for tables and figures (*Table 2 shows*) | The table exists now |
+| Both | Active voice with *we* is widely accepted; passive is fine when the agent is irrelevant | Clarity first |
+
+: Tense and voice in methods and results {#tbl-c11-tense}
+
+## Lab: tense checker {#lab-c11-tense}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Lab · runs in your browser
+:::
+
+Paste a paragraph from your methods or results. The lab highlights common present-tense and past-tense verb forms so you can check that the tense matches the section. It is a heuristic based on word lists, not a grammar checker.
+
+```{ojs}
+//| echo: false
+{
+  const presente = /\b(is|are|has|have|shows|show|includes|include|uses|use|measures|measure|indicates|indicate|suggests|suggest|presents|present|contains|contain|receives?|increases?|decreases?|differs?|finds?|collects?|analy[sz]es?)\b/gi;
+  const pasado = /\b(was|were|showed|included|used|measured|indicated|collected|coded|analysed|analyzed|retrieved|performed|calculated|selected|found|observed|increased|decreased|identified|excluded|obtained|recruited|conducted)\b/gi;
+  const ej = "We retrieved 4,210 articles from Scopus. Each article is coded for open access status. Citations were counted in March 2025. Table 2 shows the median citations by group. Open access articles receive more citations.";
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const raiz = html`<div>
+    <p><label><input type="radio" name="c11-sec" value="methods" checked> Methods</label>
+    <label style="margin-left:1rem"><input type="radio" name="c11-sec" value="results"> Results</label></p>
+    <label for="c11-txt">Your paragraph</label>
+    <textarea id="c11-txt" rows="6" style="width:100%">${ej}</textarea>
+    <div role="status" aria-live="polite" class="c11-out"></div></div>`;
+  const ta = raiz.querySelector("textarea"), out = raiz.querySelector(".c11-out");
+  const calc = () => {
+    const t = ta.value, sec = raiz.querySelector("input[name=c11-sec]:checked").value;
+    const frases = t.split(/(?<=[.!?])\s+/).filter(s => s.trim());
+    const filas = frases.map(f => {
+      const pr = (f.match(presente) || []).map(x => x.toLowerCase()), pa = (f.match(pasado) || []).map(x => x.toLowerCase());
+      const tablaFig = /\b(table|figure|fig\.)\s*\d/i.test(f);
+      let nota = "", clase = "lab-bien";
+      if (pr.length && !tablaFig) { nota = "Present tense: check whether you describe what was done or observed."; clase = "lab-medio"; }
+      else if (pr.length && tablaFig) nota = "Present for a table or figure: fine.";
+      else if (pa.length) nota = "Past tense: fine for " + sec + ".";
+      else { nota = "No verb from the lists detected."; clase = ""; }
+      return `<li><span>${esc(f)}</span><br><span class="small ${clase}">${nota}${pr.length ? " [present: " + pr.join(", ") + "]" : ""}${pa.length ? " [past: " + pa.join(", ") + "]" : ""}</span></li>`;
+    });
+    const avisos = frases.filter((f, i) => filas[i].includes("lab-medio")).length;
+    out.innerHTML = `<p><strong>${frases.length}</strong> sentences · <strong>${avisos}</strong> to check.</p><ol>${filas.join("")}</ol>`;
+  };
+  ta.addEventListener("input", calc);
+  raiz.querySelectorAll("input[name=c11-sec]").forEach(r => r.addEventListener("change", calc));
+  calc();
+  return raiz;
+}
+```
+:::
+
+## Worked example
+
+::: {.callout-note appearance="simple" icon="false"}
+## Revising a results paragraph
+**Before:** *Interestingly, the results are very significant (p = 0.000) and show that open access is better, which proves our hypothesis. The median for OA is 12, the median for non-OA is 8, the mean for OA is 18.4 and for non-OA 13.1 (see Table 2).*
+
+**Problems:** interpretation (*interestingly*, *better*, *proves*), *p = 0.000*, present tense for findings, numbers repeated from the table, no effect size.
+
+**After:** *Open access articles received more citations than closed-access articles (median 12 vs 8; Table 2). The difference was moderate (r = 0.21, 95% CI 0.18 to 0.24; p < .001).*
+:::
+
+## Graded exercises
+
+**Basic.** Put these sentences into the appropriate tense for a methods section: *We use Scopus. The search covers 2015-2024. Two coders classify each article.*
+
+::: {.webex-solution boton="Show solution"}
+*We used Scopus. The search covered 2015-2024. Two coders classified each article.*
+:::
+
+**Intermediate.** Check the methods section of one of your papers against the relevant reporting guideline and list what is missing.
+
+::: {.webex-solution boton="Show solution"}
+Common omissions: justification of the sample size, software versions, how missing data were handled, and data and code availability.
+:::
+
+**Advanced.** Rewrite a results paragraph of yours so that each sentence starts with a finding and reports an effect size.
+
+::: {.webex-solution boton="Show solution"}
+Check with the lab that findings are in the past tense and that no sentence interprets or evaluates the result.
+:::
+
+## Activities
+
+::: {.clasificar #ia-c11-section titulo="Methods or results?" categorias="Methods|Results"}
+- Articles were retrieved from Web of Science on 3 March 2025 → Methods
+- Citations increased by 18% after deposit → Results
+- Analyses were performed in R 4.4 → Methods
+- Table 3 shows the distribution by field → Results
+:::
+
+::: {.clasificar #ia-c11-tense titulo="Appropriate or inappropriate?" categorias="Appropriate|Inappropriate"}
+- *Data were collected between 2020 and 2022* (methods) → Appropriate
+- *Figure 1 shows the trend* (results) → Appropriate
+- *The results prove that our hypothesis is true* (results) → Inappropriate
+- *We collect data from 120 libraries* (methods) → Inappropriate
+:::
+
+## Assignment {#reto-c11}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Assignment 11 · Methods and results
+1. Write or revise the methods section of your current paper using a reporting guideline as a checklist.
+2. Write the results for one research question, starting each paragraph with the finding.
+3. Check tense with the lab and revise.
+4. Ask a colleague whether they could reproduce the study from your methods.
+
+**Submission:** use the [assignment template](plantillas/entrega_reto.qmd). This assignment **has no solution in the book**.
+:::
+
+## Self-assessment
+
+Answer all the questions and click **Show answers**. It does not count towards your grade.
+
+::: {.webex-check .webex-box}
+1. Checklists such as CONSORT or PRISMA are called reporting {{< fitb "guidelines" "guideline" ignorecase=true >}}
+2. The results section should interpret the findings. {{< torf false >}}
+3. Methods are usually written in the {{< mcq "future" "*past" "present perfect" >}} tense
+4. It is acceptable to use the present tense to refer to tables and figures. {{< torf true >}}
+5. Besides p-values, results should report {{< mcq "the authors' opinions" "*effect sizes and confidence intervals" "the literature" >}}
+6. Analyses that did not support the hypothesis can be left out. {{< torf false >}}
+7. *p = 0.000* is a correct way to report a very small p-value. {{< torf false >}}
+8. What is the main test of a good methods section?
+
+{{< longmcq "That it is short" "*That a competent colleague could repeat the study from it" "That it cites many methods papers" >}}
+:::
+
+::: {.webex-solution boton="Show explanations"}
+- The EQUATOR Network collects them.
+- Interpretation goes in the discussion.
+- It describes what was done.
+- Tables and figures exist now.
+- Magnitude and uncertainty matter.
+- Selective reporting biases the literature.
+- Write p < .001.
+- Reproducibility.
+:::

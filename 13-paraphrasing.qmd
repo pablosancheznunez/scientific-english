@@ -1,0 +1,201 @@
+---
+engine: markdown
+---
+
+# Chapter 13. Paraphrasing, summarising and avoiding plagiarism {#sec-cap13}
+
+::: {.callout-note appearance="default"}
+## Objectives
+- Distinguish quotation, paraphrase, summary and patchwriting.
+- Paraphrase and summarise sources in your own words and structure, with correct attribution.
+- Understand plagiarism, self-plagiarism and the use of similarity checkers and AI tools.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Chapter glossary
+[Paraphrase](92-glosario.qmd#gl-paraphrase) · [Summary](92-glosario.qmd#gl-summary) · [Patchwriting](92-glosario.qmd#gl-patchwriting) · [Plagiarism](92-glosario.qmd#gl-plagiarism) · [Text recycling](92-glosario.qmd#gl-text-recycling)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Downloads
+[Assignment template (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Required reading
+
+::: {.lectura}
+Pecorari, D. (2003). [Good and original: Plagiarism and patchwriting in academic second-language writing](https://doi.org/10.1016/j.jslw.2003.08.004). *Journal of Second Language Writing*, 12(4), 317-345.
+:::
+
+### Further reading {.unnumbered}
+
+- @shi2004 — When writing summaries in English, second-language students copied more words from the source than first-language students, especially when they wrote with the source text in front of them.
+
+## 1. Four ways of using a source
+
+| Technique | What it is | When to use it |
+|---|---|---|
+| **Quotation** | The author's exact words in quotation marks, with page number | When the exact wording matters (a definition, a famous statement) — rarely in most sciences |
+| **Paraphrase** | The idea of a passage in your own words and structure, of similar length | To report a specific idea or finding |
+| **Summary** | The main ideas of a longer text, much shorter, in your own words | To report the gist of a study or argument |
+| **Patchwriting** | The source text with a few words changed or reordered | Never: it is a form of textual plagiarism, even with a citation |
+
+: Four ways of using a source {#tbl-c13-uses}
+
+@pecorari2003 analysed texts by postgraduate students writing in English as a second language and found that many contained passages very close to their sources, often with a citation. The students were not trying to deceive: they were using **patchwriting** as a step in learning academic language. But readers and similarity checkers treat it as plagiarism, so it is worth learning to avoid it early. @shi2004 found that second-language writers borrowed more words when summarising with the source text in front of them.
+
+## 2. How to paraphrase
+
+1. **Read** the passage until you understand it.
+2. **Close** the source and write notes from memory: key concepts only.
+3. **Write** from your notes, with your own sentence structure and your own purpose (why are you citing this?).
+4. **Compare** with the original: no sequences of three or more of the source's words, except technical terms.
+5. **Cite** the source.
+
+::: {.callout-note}
+## Technical terms are not plagiarism
+You do not need to replace established terms (*open access*, *h-index*, *systematic review*). Changing them would make your text less precise. What must change are the sentence structure and the ordinary words around them.
+:::
+
+## Lab: similarity checker {#lab-c13-similarity}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Lab · runs in your browser
+:::
+
+Paste a source passage and your paraphrase. The lab finds sequences of three or more consecutive words that appear in both and estimates how much of your paraphrase is borrowed. Nothing leaves your browser.
+
+```{ojs}
+//| echo: false
+{
+  const src0 = "Open access articles tend to receive more citations than subscription articles, but the size of this advantage varies widely between disciplines and is difficult to separate from the effect of article quality.";
+  const par0 = "Open access articles tend to receive more citations, although the size of this advantage differs across fields and may reflect the quality of the articles.";
+  const raiz = html`<div>
+    <label for="c13-src">Source passage</label><textarea id="c13-src" rows="4" style="width:100%">${src0}</textarea>
+    <label for="c13-par">Your paraphrase</label><textarea id="c13-par" rows="4" style="width:100%">${par0}</textarea>
+    <div role="status" aria-live="polite" class="c13-out"></div></div>`;
+  const out = raiz.querySelector(".c13-out");
+  const tok = s => (s.toLowerCase().match(/[a-z0-9'-]+/g) || []);
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const calc = () => {
+    const a = tok(raiz.querySelector("#c13-src").value), b = tok(raiz.querySelector("#c13-par").value);
+    const tri = new Set(); for (let i = 0; i + 2 < a.length; i++) tri.add(a.slice(i, i + 3).join(" "));
+    const marca = new Array(b.length).fill(false);
+    for (let i = 0; i + 2 < b.length; i++) if (tri.has(b.slice(i, i + 3).join(" "))) { marca[i] = marca[i + 1] = marca[i + 2] = true; }
+    const pct = b.length ? Math.round(100 * marca.filter(x => x).length / b.length) : 0;
+    const texto = b.map((w, i) => marca[i] ? `<mark>${esc(w)}</mark>` : esc(w)).join(" ");
+    out.innerHTML = `<p>Words in shared sequences of three or more: <strong>${pct} %</strong>
+      <span class="${pct <= 15 ? "lab-bien" : pct <= 35 ? "lab-medio" : "lab-mal"}">(${pct <= 15 ? "your own words" : pct <= 35 ? "too close in places: rewrite the marked parts" : "patchwriting: close the source and rewrite from notes"})</span></p>
+      <p class="small">Your paraphrase with borrowed sequences marked:</p><p>${texto}</p>
+      <p class="small">Technical terms (such as <em>open access</em>) may legitimately be repeated.</p>`;
+  };
+  raiz.querySelectorAll("textarea").forEach(t => t.addEventListener("input", calc)); calc();
+  return raiz;
+}
+```
+:::
+
+## 3. Plagiarism, text recycling and AI
+
+| Practice | Is it acceptable? |
+|---|---|
+| Copying text without quotation marks, even with a citation | No: textual plagiarism |
+| Presenting someone else's idea without citing it | No: plagiarism of ideas |
+| Reusing your own published text without disclosure (**text recycling** or self-plagiarism) | Generally no; limited reuse of a methods description may be accepted if disclosed and permitted by the journal |
+| Publishing the same study twice | No: duplicate publication |
+| Using an AI tool to paraphrase a source | Check the journal's policy, disclose the use, and verify the result: you remain responsible for accuracy and attribution (chapter 8) |
+
+: What counts as plagiarism {#tbl-c13-plagiarism}
+
+Journals and universities use **similarity checkers** (such as Crossref Similarity Check). A similarity percentage is not a verdict: editors look at *where* the overlap is (references and standard phrases are harmless; copied results or discussion are not).
+
+## Worked example
+
+::: {.callout-note appearance="simple" icon="false"}
+## From patchwriting to paraphrase
+**Source:** *Open access articles tend to receive more citations than subscription articles, but the size of this advantage varies widely between disciplines.*
+
+**Patchwriting:** *Open access articles tend to get more citations than subscription articles, but the size of this benefit varies a lot between disciplines.* (Same structure, three words changed.)
+
+**Paraphrase:** *The citation advantage of open access is not uniform: it is large in some fields and negligible in others (Author, Year).*
+
+**Summary of the whole article:** *Author (Year) found a citation advantage for open access that depended strongly on the discipline.*
+:::
+
+## Graded exercises
+
+**Basic.** Classify: *changing three words of a sentence and adding a citation.*
+
+::: {.webex-solution boton="Show solution"}
+Patchwriting. The structure and most words are the source's; a citation does not make it acceptable.
+:::
+
+**Intermediate.** Paraphrase a passage from a paper you are reading and check it with the lab.
+
+::: {.webex-solution boton="Show solution"}
+Aim for less than 15% in shared sequences, excluding technical terms. If you are above that, close the source and write again from notes.
+:::
+
+**Advanced.** Summarise a key article of your field in no more than 50 words, then in one sentence.
+
+::: {.webex-solution boton="Show solution"}
+The 50-word summary should include the question, method and main finding; the one-sentence version keeps only the finding and its relevance to your work.
+:::
+
+## Activities
+
+::: {.clasificar #ia-c13-type titulo="Quotation, paraphrase, summary or patchwriting?" categorias="Quotation|Paraphrase|Summary|Patchwriting"}
+- The author's words in quotation marks with a page number → Quotation
+- One idea rewritten with your own structure and a citation → Paraphrase
+- A whole article reduced to two sentences → Summary
+- The source sentence with synonyms swapped in → Patchwriting
+:::
+
+::: {.ordenar #ia-c13-steps titulo="Order the steps of paraphrasing"}
+1. Read until you understand the passage
+2. Close the source and take notes
+3. Write from your notes
+4. Compare with the original
+5. Cite the source
+:::
+
+## Assignment {#reto-c13}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Assignment 13 · From sources to synthesis
+1. Choose three short passages from sources you use in your research.
+2. Paraphrase each one and check it with the lab.
+3. Summarise one complete article in 50 words.
+4. Write a paragraph that combines the three sources in a synthesis (chapter 9).
+
+**Submission:** use the [assignment template](plantillas/entrega_reto.qmd). This assignment **has no solution in the book**.
+:::
+
+## Self-assessment
+
+Answer all the questions and click **Show answers**. It does not count towards your grade.
+
+::: {.webex-check .webex-box}
+1. Changing a few words of a source while keeping its structure is called {{< fitb "patchwriting" ignorecase=true >}}
+2. A citation makes patchwriting acceptable. {{< torf false >}}
+3. A summary is {{< mcq "the same length as the source" "*much shorter than the source" "a direct quotation" >}}
+4. Technical terms can be kept when paraphrasing. {{< torf true >}}
+5. Reusing your own published text without disclosure is called {{< mcq "summarising" "*text recycling" "quoting" >}}
+6. A high similarity percentage is automatically plagiarism. {{< torf false >}}
+7. Pecorari found that patchwriting was often not an attempt to deceive. {{< torf true >}}
+8. What is the most effective way to avoid patchwriting?
+
+{{< longmcq "Using a thesaurus" "*Closing the source and writing from notes" "Adding more citations" >}}
+:::
+
+::: {.webex-solution boton="Show explanations"}
+- Pecorari studied it in L2 writing.
+- It is still textual plagiarism.
+- It keeps only the main ideas.
+- Changing them would reduce precision.
+- Also called self-plagiarism.
+- Editors check where the overlap is.
+- It was a stage in learning.
+- It forces your own structure.
+:::

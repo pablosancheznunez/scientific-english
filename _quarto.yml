@@ -52,6 +52,10 @@ book:
     - 08-ai-tools.qmd
     - 09-literature-review.qmd
     - 10-abstracts-preprints.qmd
+    - 11-methods-results.qmd
+    - 12-discussion.qmd
+    - 13-paraphrasing.qmd
+    - 14-applications.qmd
   appendices:
   - 90-phrasebank.qmd
   - 94-laboratorio.qmd

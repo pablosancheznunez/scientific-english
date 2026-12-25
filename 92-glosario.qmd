@@ -164,3 +164,54 @@ Version of a paper shared publicly on a preprint server, usually before peer rev
 
 ### Version of record {#gl-vor}
 The final, peer-reviewed and published version of an article. → [Chapter 10](10-abstracts-preprints.qmd)
+
+### Methods section {#gl-methods}
+Section that describes who, what, when, where, how and why, so that others can reproduce the study. → [Chapter 11](11-methods-results.qmd)
+
+### Results section {#gl-results}
+Section that reports the findings in a logical order, without interpretation. → [Chapter 11](11-methods-results.qmd)
+
+### Reporting guideline {#gl-reporting-guideline}
+Checklist of items to report for a type of study, such as CONSORT, STROBE or PRISMA. → [Chapter 11](11-methods-results.qmd)
+
+### Effect size {#gl-effect-size}
+Measure of the magnitude of a difference or association, reported with its confidence interval. → [Chapter 11](11-methods-results.qmd)
+
+### Discussion section {#gl-discussion}
+Section that interprets the findings: main finding, comparison, explanation, limitations and implications. → [Chapter 12](12-discussion.qmd)
+
+### Limitation {#gl-limitation}
+Weakness of a study's design, data or analysis that may affect its conclusions. → [Chapter 12](12-discussion.qmd)
+
+### Implication {#gl-implication}
+What follows from the findings for theory, practice or policy. → [Chapter 12](12-discussion.qmd)
+
+### Paraphrase {#gl-paraphrase}
+An idea from a source expressed in your own words and structure, with a citation. → [Chapter 13](13-paraphrasing.qmd)
+
+### Summary {#gl-summary}
+A much shorter version of a text's main ideas in your own words, with a citation. → [Chapter 13](13-paraphrasing.qmd)
+
+### Patchwriting {#gl-patchwriting}
+Copying a source while changing a few words or their order; a form of textual plagiarism even with a citation. → [Chapter 13](13-paraphrasing.qmd)
+
+### Plagiarism {#gl-plagiarism}
+Presenting someone else's words or ideas as your own without appropriate attribution. → [Chapter 13](13-paraphrasing.qmd)
+
+### Text recycling {#gl-text-recycling}
+Reusing your own previously published text without disclosure; also called self-plagiarism. → [Chapter 13](13-paraphrasing.qmd)
+
+### Cover letter (journal) {#gl-cover-journal}
+One-page letter to an editor that presents the manuscript, its contribution and its fit with the journal. → [Chapter 14](14-applications.qmd)
+
+### Cover letter (job) {#gl-cover-job}
+Letter that accompanies a job application and explains what the candidate has done and will bring to the position. → [Chapter 14](14-applications.qmd)
+
+### Academic CV {#gl-cv}
+Curriculum vitae listing education, positions, publications, funding, teaching and service, usually in reverse chronological order. → [Chapter 14](14-applications.qmd)
+
+### Research statement {#gl-research-statement}
+Document that describes past research and plans for the coming years, often requested in academic job applications. → [Chapter 14](14-applications.qmd)
+
+### Tailoring {#gl-tailoring}
+Adapting an application to the specific position, institution and readers. → [Chapter 14](14-applications.qmd)

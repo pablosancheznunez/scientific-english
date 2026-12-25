@@ -1,0 +1,204 @@
+---
+engine: markdown
+---
+
+# Chapter 12. Writing the discussion and conclusion {#sec-cap12}
+
+::: {.callout-note appearance="default"}
+## Objectives
+- Organise a discussion in clear moves: main finding, comparison, explanation, limitations, implications.
+- Interpret results with appropriate caution, without overstating or underselling them.
+- Write a conclusion that answers the research question and states the contribution.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Chapter glossary
+[Discussion section](92-glosario.qmd#gl-discussion) · [Rhetorical move](92-glosario.qmd#gl-move) · [Overclaiming](92-glosario.qmd#gl-overclaiming) · [Limitation](92-glosario.qmd#gl-limitation) · [Implication](92-glosario.qmd#gl-implication)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Downloads
+[Assignment template (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Required reading
+
+::: {.lectura}
+Annesley, T. M. (2010). [The discussion section: Your closing argument](https://doi.org/10.1373/clinchem.2010.155358). *Clinical Chemistry*, 56(11), 1671-1674.
+:::
+
+### Further reading {.unnumbered}
+
+- @docherty1999 — The editors of the *BMJ* proposed a structured discussion (main findings, strengths and weaknesses, comparison with other studies, meaning, unanswered questions) to reduce overinterpretation.
+
+## 1. The discussion as a closing argument
+
+@annesley2010discussion compares the discussion to a lawyer's **closing argument**: it should persuade the reader of what the results mean, using the evidence presented, without introducing new evidence. @docherty1999 argued that unstructured discussions often overinterpret and proposed a sequence of **moves** that many journals still recommend.
+
+| Move | Purpose | Useful phrases |
+|---|---|---|
+| **1. Main finding** | Answer the research question in one or two sentences | *This study shows that… / Our main finding is that…* |
+| **2. Comparison** | Relate the findings to previous studies | *This is consistent with… / In contrast to…, we found…* |
+| **3. Explanation** | Offer possible reasons, especially for unexpected findings | *One possible explanation is… / This may reflect…* |
+| **4. Limitations** | Acknowledge weaknesses and their likely effect | *Our sample was limited to…, which may…* |
+| **5. Implications** | Say what follows for theory, practice or policy | *These findings suggest that libraries could…* |
+| **6. Future research** | Identify specific next questions | *Future studies should examine whether…* |
+
+: The moves of a discussion {#tbl-c12-moves}
+
+::: {.callout-note}
+## Where do limitations go?
+Some journals ask for a separate *Limitations* subsection, others want limitations inside the discussion, and in some fields they are part of the methods. Follow the journal's instructions and your field's conventions; what matters is that they are stated honestly and their consequences explained.
+:::
+
+## 2. Calibrating your claims
+
+Chapter 3 introduced hedges and boosters. In the discussion they are essential: **overclaiming** (causal language for correlational data, generalising beyond the sample) is one of the most frequent reviewer complaints, but so is **underclaiming** (so many hedges that the reader cannot tell what you found).
+
+| Overclaiming | Calibrated |
+|---|---|
+| *Open access causes more citations.* | *Open access was associated with more citations.* |
+| *This proves that…* | *These results support the view that…* |
+| *Researchers in all countries…* | *Researchers in the Spanish universities we studied…* |
+| *It might perhaps possibly suggest…* (underclaiming) | *This suggests…* |
+
+: Calibrating claims {#tbl-c12-claims}
+
+## Lab: discussion move detector {#lab-c12-moves}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Lab · runs in your browser
+:::
+
+Paste your discussion. The lab looks for typical phrases of each move and for causal or absolute words that may signal overclaiming. Phrase lists are only a guide: a move can be present without these words.
+
+```{ojs}
+//| echo: false
+{
+  const moves = [
+    ["Main finding", /\b(this study (shows|showed|found|demonstrates)|our (main|key|principal) finding|we found that|the (main|key) finding)/i],
+    ["Comparison", /\b(consistent with|in line with|in contrast (to|with)|similar to|unlike|previous (studies|research|work)|as reported by|agrees with)/i],
+    ["Explanation", /\b(one (possible )?explanation|may (reflect|be due|be explained)|this could be (because|due)|possibly because|a likely reason)/i],
+    ["Limitations", /\b(limitation|limited to|should be interpreted with caution|we (could|did) not|a weakness|caveat)/i],
+    ["Implications", /\b(implication|suggests? that .* (should|could)|for (practice|policy)|practitioners|policymakers|these findings (suggest|imply))/i],
+    ["Future research", /\b(future (research|studies|work)|further (research|studies)|remains to be|should (examine|investigate|explore))/i]
+  ];
+  const riesgo = /\b(prove[sd]?|proof|causes?|caused|always|never|all researchers|definitely|clearly demonstrates?|undoubtedly)\b/gi;
+  const ej = "This study shows that open access articles received more citations. This is consistent with previous studies in biology. One possible explanation is that OA articles reach more readers. This proves that all researchers should publish in open access.";
+  const raiz = html`<div><label for="c12-txt">Your discussion</label>
+    <textarea id="c12-txt" rows="7" style="width:100%">${ej}</textarea>
+    <div role="status" aria-live="polite" class="c12-out"></div></div>`;
+  const ta = raiz.querySelector("textarea"), out = raiz.querySelector(".c12-out");
+  const calc = () => {
+    const t = ta.value;
+    const enc = moves.map(m => [m[0], m[1].test(t)]);
+    const r = [...new Set((t.match(riesgo) || []).map(x => x.toLowerCase()))];
+    out.innerHTML = `<ul>${enc.map(m => `<li class="${m[1] ? "lab-bien" : "lab-medio"}">${m[1] ? "Found" : "Not detected"}: ${m[0]}</li>`).join("")}</ul>
+      <p>${r.length ? `<span class="lab-mal">Possible overclaiming:</span> ${r.join(", ")}. Check whether your design supports these words.` : "<span class='lab-bien'>No causal or absolute words from the list detected.</span>"}</p>`;
+  };
+  ta.addEventListener("input", calc); calc();
+  return raiz;
+}
+```
+:::
+
+## 3. The conclusion
+
+The conclusion (a separate section or the last paragraph of the discussion) should:
+
+1. **Answer** the research question directly.
+2. **State the contribution**: what we know now that we did not know before.
+3. **Point forward** with one or two implications or next steps.
+
+It should not repeat the abstract, add new results or end with a vague *more research is needed*. Be specific: which research, and why?
+
+## Worked example
+
+::: {.callout-note appearance="simple" icon="false"}
+## Restructuring a discussion
+A doctoral student's discussion begins with three paragraphs of literature, mentions the main finding in the fourth paragraph and ends with *In conclusion, open access is very important*.
+
+1. **Move 1 first**: *Articles deposited in institutional repositories received 18% more citations than comparable non-deposited articles.*
+2. **Comparison**: two paragraphs relating the finding to earlier studies, including one that found no effect.
+3. **Explanation**: greater visibility in search engines, and a possible self-selection of better papers.
+4. **Limitations**: observational design; Spanish universities only.
+5. **Conclusion**: *Repository deposit was associated with a modest citation advantage. Universities could promote deposit at publication, and future studies should test whether the advantage persists after controlling for article quality.*
+:::
+
+## Graded exercises
+
+**Basic.** Rewrite to avoid overclaiming: *Our survey proves that researchers do not share data because they fear being scooped.*
+
+::: {.webex-solution boton="Show solution"}
+*In our survey, fear of being scooped was the most frequently reported reason for not sharing data.* The survey shows what respondents reported, not the causes of their behaviour in general.
+:::
+
+**Intermediate.** Paste the discussion of one of your papers into the lab and identify which moves are missing.
+
+::: {.webex-solution boton="Show solution"}
+The most frequently missing moves are comparison with contradictory studies and specific future research. Add a sentence for each.
+:::
+
+**Advanced.** Write a conclusion of no more than 120 words for your current study following the three steps.
+
+::: {.webex-solution boton="Show solution"}
+Check that the first sentence answers the research question and that the future research is specific (population, method or variable).
+:::
+
+## Activities
+
+::: {.clasificar #ia-c12-move titulo="Which move is it?" categorias="Main finding|Comparison|Limitations|Implications"}
+- *Our main finding is that deposit rates doubled after the mandate.* → Main finding
+- *This contrasts with Smith et al., who found no change.* → Comparison
+- *Our data cover only one university.* → Limitations
+- *Policymakers could link funding to deposit.* → Implications
+:::
+
+::: {.ordenar #ia-c12-order titulo="Order the moves of a discussion"}
+1. State the main finding
+2. Compare with previous studies
+3. Explain the findings
+4. Acknowledge the limitations
+5. Present the implications and future research
+:::
+
+## Assignment {#reto-c12}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Assignment 12 · Discussion and conclusion
+1. Write or revise the discussion of your current paper following the six moves.
+2. Check it with the lab and revise any overclaiming.
+3. Write a conclusion of no more than 150 words.
+4. Explain in a short note the two main changes you made.
+
+**Submission:** use the [assignment template](plantillas/entrega_reto.qmd). This assignment **has no solution in the book**.
+:::
+
+## Self-assessment
+
+Answer all the questions and click **Show answers**. It does not count towards your grade.
+
+::: {.webex-check .webex-box}
+1. Claiming more than the data support is called {{< fitb "overclaiming" ignorecase=true >}}
+2. A discussion should begin with a long literature review. {{< torf false >}}
+3. Annesley compares the discussion to {{< mcq "a recipe" "*a closing argument" "a poker game" >}}
+4. New results may be introduced in the discussion. {{< torf false >}}
+5. For correlational data it is better to write {{< mcq "causes" "*was associated with" "proves" >}}
+6. Too many hedges can make it unclear what you found. {{< torf true >}}
+7. *More research is needed* is a sufficiently specific conclusion. {{< torf false >}}
+8. What should the first sentence of a conclusion do?
+
+{{< longmcq "Repeat the abstract" "*Answer the research question directly" "Thank the funders" >}}
+:::
+
+::: {.webex-solution boton="Show explanations"}
+- The opposite, underclaiming, is also a problem.
+- The main finding comes first.
+- It persuades using the evidence presented.
+- Results belong in the results section.
+- The design determines the claim.
+- Underclaiming hides the finding.
+- Say which research and why.
+- Then the contribution and the way forward.
+:::

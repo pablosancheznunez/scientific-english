@@ -1,0 +1,207 @@
+---
+engine: markdown
+---
+
+# Chapter 14. Cover letters, CVs and job applications {#sec-cap14}
+
+::: {.callout-note appearance="default"}
+## Objectives
+- Write a cover letter to a journal editor that explains why the manuscript fits the journal.
+- Prepare an academic CV and a cover letter for a job application tailored to the position.
+- Describe your achievements with specific evidence rather than general adjectives.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Chapter glossary
+[Cover letter (journal)](92-glosario.qmd#gl-cover-journal) · [Cover letter (job)](92-glosario.qmd#gl-cover-job) · [Academic CV](92-glosario.qmd#gl-cv) · [Research statement](92-glosario.qmd#gl-research-statement) · [Tailoring](92-glosario.qmd#gl-tailoring)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Downloads
+[Assignment template (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Required reading
+
+::: {.lectura}
+Tomáška, Ľ., & Nosek, J. (2018). [Ten simple rules for writing a cover letter to accompany a job application for an academic position](https://doi.org/10.1371/journal.pcbi.1006132). *PLoS Computational Biology*, 14(5), e1006132.
+:::
+
+### Further reading {.unnumbered}
+
+- @vandijk2014 — Using the publication records of thousands of researchers, the authors modelled who became a principal investigator: first-author publications and the impact of the journals predicted success, and the rank of the researcher's university and gender also played a role.
+
+## 1. The cover letter to a journal
+
+Editors read many submissions and use the cover letter to decide quickly whether a manuscript fits their journal. Keep it to one page:
+
+| Paragraph | Content | Example |
+|---|---|---|
+| **1. Submission** | Title, article type, journal | *Please consider our manuscript "…" for publication as a Research Article in [Journal].* |
+| **2. Contribution** | The question, the main finding and why it matters | *We show that… This is the first study to…* |
+| **3. Fit** | Why this journal's readers will be interested | *It extends recent debates in [Journal] on…* |
+| **4. Declarations** | Originality, no simultaneous submission, conflicts of interest, data availability, preprint | *The manuscript has not been published elsewhere. A preprint is available at…* |
+| **5. Closing** | Suggested reviewers if requested; thanks | *We look forward to hearing from you.* |
+
+: Structure of a journal cover letter {#tbl-c14-journal}
+
+::: {.callout-warning}
+## Avoid generic letters
+A letter that could be sent to any journal (*We believe our paper will be of interest to your readers*) adds nothing. Name the journal, mention a recent debate or article in it, and state your finding in one sentence.
+:::
+
+## 2. The academic CV
+
+An academic CV in English usually follows this order, adapted to the position and the country: contact details and identifiers (ORCID); research interests; education; positions; publications (with DOIs); grants and funding; teaching; supervision; service (reviewing, committees); outreach and impact; skills and languages.
+
+- **Reverse chronological order** within each section.
+- **No photo, age or marital status** in applications to the UK, Ireland, the US or Canada; check local conventions elsewhere.
+- **Your role** in collaborative work (for example with CRediT roles).
+- **Narrative CVs**: many funders now ask for a narrative CV in which you describe your contributions in context; see chapter 14 of the leadership book if you use it.
+
+## 3. The cover letter for a job
+
+@tomaska2018 offer ten rules for academic job letters. Among the most important: **tailor** the letter to the specific position and institution, explain **what you will bring** (not only what you have done), connect your research plans with the department, and keep it concise and free of errors.
+
+A useful structure:
+
+1. **Opening**: the position you are applying for and a one-sentence summary of who you are.
+2. **Research**: your main contribution and your plans for the next five years, connected to the department.
+3. **Teaching**: what you can teach in their programmes and your approach.
+4. **Fit and service**: collaborations, centres or initiatives you would join.
+5. **Closing**: availability and thanks.
+
+### Evidence instead of adjectives
+
+| Vague | Specific |
+|---|---|
+| *I am a hard-working and passionate researcher.* | *I have published six peer-reviewed articles, four as first author.* |
+| *I have extensive teaching experience.* | *I have taught 240 hours in three undergraduate courses, with an average student rating of 4.5/5.* |
+| *I am good at securing funding.* | *I co-wrote two funded national projects (€180,000 in total).* |
+
+: From adjectives to evidence {#tbl-c14-evidence}
+
+## Lab: evidence checker for your letter {#lab-c14-letter}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Lab · runs in your browser
+:::
+
+Paste a paragraph of your job cover letter. The lab counts sentences that start with *I*, vague self-descriptions and specific evidence (numbers). It is a writing aid, not an assessment.
+
+```{ojs}
+//| echo: false
+{
+  const vagos = /\b(passionate|hard-working|hardworking|motivated|dedicated|enthusiastic|excellent|extensive|strong|dynamic|team player|highly skilled|outstanding)\b/gi;
+  const ej = "I am a passionate and highly motivated researcher. I have extensive experience in bibliometrics. I published six articles, four as first author. I have taught 240 hours in three courses. I am an excellent team player.";
+  const raiz = html`<div><label for="c14-txt">Your paragraph</label>
+    <textarea id="c14-txt" rows="6" style="width:100%">${ej}</textarea>
+    <div role="status" aria-live="polite" class="c14-out"></div></div>`;
+  const ta = raiz.querySelector("textarea"), out = raiz.querySelector(".c14-out");
+  const calc = () => {
+    const frases = ta.value.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s);
+    const conI = frases.filter(f => /^I\b/.test(f)).length;
+    const vag = [...new Set((ta.value.match(vagos) || []).map(x => x.toLowerCase()))];
+    const num = frases.filter(f => /\d/.test(f)).length;
+    const pI = frases.length ? Math.round(100 * conI / frases.length) : 0;
+    out.innerHTML = `<p>Sentences: <strong>${frases.length}</strong> · starting with <em>I</em>: <strong>${conI}</strong> (${pI} %)
+      <span class="${pI <= 40 ? "lab-bien" : pI <= 60 ? "lab-medio" : "lab-mal"}">${pI <= 40 ? "varied openings" : "vary the openings (start with the achievement or the context)"}</span></p>
+      <p>Vague self-descriptions: <strong>${vag.length}</strong>${vag.length ? " → " + vag.join(", ") : ""}
+      <span class="${vag.length ? "lab-mal" : "lab-bien"}">${vag.length ? "replace them with evidence" : "none detected"}</span></p>
+      <p>Sentences with specific numbers: <strong>${num}</strong> of ${frases.length}
+      <span class="${num >= frases.length / 2 ? "lab-bien" : "lab-medio"}">${num >= frases.length / 2 ? "well supported" : "add concrete evidence"}</span></p>`;
+  };
+  ta.addEventListener("input", calc); calc();
+  return raiz;
+}
+```
+:::
+
+## Worked example
+
+::: {.callout-note appearance="simple" icon="false"}
+## Tailoring a job letter
+A postdoctoral researcher in information science applies for a lectureship at a UK university with a strong digital humanities centre.
+
+1. **Generic draft**: *I am a passionate researcher with extensive experience in bibliometrics and open science.*
+2. **Tailored opening**: *I am applying for the Lectureship in Information Science. My research on the openness of humanities scholarship, published in four articles since 2022, would complement the work of your Digital Humanities Centre.*
+3. **Teaching**: names two modules in the department's programme she could teach and one she could create.
+4. **Future**: a five-year plan with a grant scheme in mind and a possible collaboration with a named centre.
+:::
+
+## Graded exercises
+
+**Basic.** Rewrite with evidence: *I have a lot of experience reviewing papers.*
+
+::: {.webex-solution boton="Show solution"}
+For example: *I have reviewed 15 manuscripts for six journals, including [Journal] and [Journal].*
+:::
+
+**Intermediate.** Write the contribution and fit paragraphs of a journal cover letter for your current manuscript.
+
+::: {.webex-solution boton="Show solution"}
+The contribution paragraph states the finding in one sentence; the fit paragraph names the journal and connects with something it has published recently.
+:::
+
+**Advanced.** Find a real job advertisement in your field and write a one-page tailored cover letter.
+
+::: {.webex-solution boton="Show solution"}
+Check with the lab that most sentences contain specific evidence and that the letter mentions the institution, the programme and your plans there.
+:::
+
+## Activities
+
+::: {.clasificar #ia-c14-letter titulo="Journal letter or job letter?" categorias="Journal letter|Job letter"}
+- Declaring that the manuscript is not under review elsewhere → Journal letter
+- Describing the modules you could teach → Job letter
+- Explaining why the readers of the journal will be interested → Journal letter
+- Presenting your five-year research plan → Job letter
+:::
+
+::: {.clasificar #ia-c14-evidence titulo="Vague or specific?" categorias="Vague|Specific"}
+- *I am a dedicated teacher.* → Vague
+- *I supervised 12 master's theses.* → Specific
+- *I have strong analytical skills.* → Vague
+- *I developed an R package with 3,000 downloads.* → Specific
+:::
+
+## Assignment {#reto-c14}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Assignment 14 · Application package
+1. Write a journal cover letter for your current or next manuscript.
+2. Update your academic CV in English.
+3. Write a tailored job cover letter for a real advertisement.
+4. Check both letters with the lab and revise.
+
+**Submission:** use the [assignment template](plantillas/entrega_reto.qmd). This assignment **has no solution in the book**.
+:::
+
+## Self-assessment
+
+Answer all the questions and click **Show answers**. It does not count towards your grade.
+
+::: {.webex-check .webex-box}
+1. Adapting an application to a specific position and institution is called {{< fitb "tailoring" ignorecase=true >}}
+2. A journal cover letter can be the same for every journal. {{< torf false >}}
+3. A job cover letter should explain {{< mcq "only what you have done" "*what you have done and what you will bring" "your personal life" >}}
+4. Academic CVs for UK positions usually include a photo. {{< torf false >}}
+5. Evidence is more convincing than {{< mcq "numbers" "*general adjectives" "dates" >}}
+6. The journal cover letter should declare that the manuscript is not under review elsewhere. {{< torf true >}}
+7. Publications in a CV are usually listed in chronological order, oldest first. {{< torf false >}}
+8. Why do editors read the cover letter?
+
+{{< longmcq "To check the authors' affiliations" "*To decide quickly whether the manuscript fits the journal" "To choose the reviewers' names" >}}
+:::
+
+::: {.webex-solution boton="Show explanations"}
+- One of Tomáška and Nosek's rules.
+- Generic letters add nothing.
+- Your plans for the department.
+- Conventions vary; not in the UK.
+- Numbers make claims verifiable.
+- Originality is part of the declarations.
+- Reverse chronological order.
+- Fit is the first filter.
+:::
